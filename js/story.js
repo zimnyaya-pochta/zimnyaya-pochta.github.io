@@ -16,11 +16,12 @@
     });
   }
   // data-fit: строка растягивается на всю ширину, но не выше доли экрана
+  const stage = document.querySelector("#cover .scene");
   function fitAll() {
     all("[data-fit]").forEach(el => {
       const box = el.closest(".lock"), room = box.clientWidth; if (!room) return;
       el.style.fontSize = "100px"; const r = document.createRange(); r.selectNodeContents(el.querySelector(".fx") || el); const w = r.getBoundingClientRect().width / (el.getBoundingClientRect().width / el.offsetWidth || 1);
-      el.style.fontSize = Math.min(100 * room / w * .985, innerHeight * (wide.matches ? .34 : .4)) + "px";
+      el.style.fontSize = Math.min(100 * room / w * .985, stage.offsetHeight * (wide.matches ? .34 : .4)) + "px";
     });
   }
 
@@ -41,6 +42,7 @@
 
   // ---------- полёт в окно ----------
   const flight = $("flight"), flurry = $("flurry"), port = $("port"), rim = $("rim"), lows = all("#cover .low"), high = document.querySelector("#cover .high"), lang = document.querySelector("#cover .lang");
+  const warm = port.querySelector(".warm"), sil = port.querySelector(".sil"), sash = rim.querySelector("i"), slide = x => { const t = port.querySelector(".tree"); if (t) t.style.transform = x ? `translateX(${x}px)` : ""; };
   let wins = [], geo = null;
   function buildFlight() {
     const h = house(); flight.textContent = "";
@@ -68,16 +70,16 @@
     const cx = calm.matches ? g.cx : mix(g.cx, g.vw / 2, soft(seg(z, 0, .72))), cy = calm.matches ? g.cy : mix(g.cy, g.vh / 2, soft(seg(z, 0, .72)));
     flight.style.transform = `translate3d(${cx - s * (g.cx - g.left)}px,${cy - s * (g.cy - g.top)}px,0) scale(${s})`;
     // пока окно далеко, в нём тёплый свет и силуэт, ближе проступает сама комната
-    port.classList.toggle("on", p > .05); rim.classList.toggle("on", p > .05 && z < 1); port.style.setProperty("--far", 1 - seg(z, .16, .4)); port.style.setProperty("--sil", 1 - seg(z, .34, .58)); rim.style.setProperty("--far", 1 - seg(z, .3, .58));
+    port.classList.toggle("on", p > .05); rim.classList.toggle("on", p > .05 && z < 1); warm.style.opacity = 1 - seg(z, .16, .4); sil.style.opacity = 1 - seg(z, .34, .58); sash.style.opacity = 1 - seg(z, .3, .58);
     flight.style.visibility = z >= 1 ? "hidden" : ""; flurry.style.opacity = 1 - seg(z, .5, .85);
     const still = calm.matches && z > .2;
-    rim.style.visibility = still ? "hidden" : ""; if (still || z >= 1) { port.style.transform = "none"; port.style.clipPath = "none"; port.style.setProperty("--tree", "0px"); return; }
+    rim.style.visibility = still ? "hidden" : ""; if (still || z >= 1) { port.style.transform = "none"; port.style.clipPath = "none"; slide(0); return; }
     const t = soft(seg(z, .25, .96)), hv = Math.exp(mix(Math.log(g.from.h), Math.log(g.gh * g.F), t)), k = g.gh * s / hv, x = mix(g.from.x, g.vw / 2, t), y = mix(g.from.y, g.vh / 2, t);
     const b = hv * .008, hh = hv / 2 + b, hw = hv * g.gw / g.gh / 2 + b;
     port.style.transform = `translate3d(${cx - k * x}px,${cy - k * y}px,0) scale(${k})`;
     port.style.clipPath = `inset(${(y - hh).toFixed(1)}px ${(g.vw - x - hw).toFixed(1)}px ${(g.vh - y - hh).toFixed(1)}px ${(x - hw).toFixed(1)}px)`;
     // ёлка прижата к краю экрана, поэтому её обрезанная сторона не видна и в полёте
-    if (!wide.matches) port.style.setProperty("--tree", Math.max(0, Math.min(x + hw, x + (g.vw - cx) / k) - g.vw) + "px");
+    if (!wide.matches) slide(Math.max(0, Math.min(x + hw, x + (g.vw - cx) / k) - g.vw));
     rim.style.transform = `translate3d(${cx - s * (g.cx - g.rim.x)}px,${cy - s * (g.cy - g.rim.y)}px,0) scale(${s * g.rim.part})`;
   }
 
@@ -140,12 +142,12 @@
   }
 
   // ---------- лампа ----------
-  const L = $("s-lamp"), dark = L.querySelector(".dark"), pool = L.querySelector(".pool"), blank = L.querySelector(".blank"), key = $("lampkey");
+  const L = $("s-lamp"), dark = L.querySelector(".dark"), pool = L.querySelector(".pool"), blank = L.querySelector(".blank"), word = L.querySelector(".lock span"), key = $("lampkey");
   let lit = null;
   function lamp(p) {
     const on = seg(p, .34, .42), b = soft(seg(p, .4, .62));
     if (lit !== null && on > .5 !== lit) noise("click"); lit = on > .5;
-    L.style.setProperty("--on", on.toFixed(3)); dark.style.opacity = .88 - on * .82; pool.style.opacity = on; key.style.opacity = 1 - on; key.style.visibility = on > .5 ? "hidden" : "visible";
+    word.style.opacity = .3 + on * .7; dark.style.opacity = .88 - on * .82; pool.style.opacity = on; key.style.opacity = 1 - on; key.style.visibility = on > .5 ? "hidden" : "visible";
     blank.style.visibility = b ? "visible" : "hidden"; blank.style.opacity = Math.min(1, b * 3); blank.style.transform = calm.matches ? "" : `translate3d(0,${(1 - b) * 60}vh,0) rotate(${(1 - b) * 7}deg)`;
   }
   key.onclick = () => { const r = L.offsetHeight - innerHeight; scrollTo({ top: L.offsetTop + top0 + r * .7, behavior: calm.matches ? "auto" : "smooth" }); };
@@ -153,7 +155,7 @@
   // ---------- общий ход ----------
   const RUN = { open, post: freezer, cal: calendar, room, lamp }, acts = all(".act").map(el => ({ el, name: el.dataset.act, cur: -1, goal: 0 }));
   const kid = all(".kid > *"), quick = $("quick"), goes = all("#tale [data-write]"), snd = $("snd"), lines = all("#tale .lock > *, .cap p, .slate, .leaf b, #s-lamp .blank p, #s-house p, #s-how h3, #s-how p, #s-letter .squared p, #s-end p, #s-end label, #cap1 b, #cap1 span, #cap2 b, #cap2 span, #cap2 p"), heads = all("#s-lamp .lock > *, #s-house .txt > *, #s-how .lock span, #s-how .lock b, #s-how h3, #s-how p");
-  let raf = 0, top0 = 0, size = "";
+  let raf = 0, top0 = 0, size = "", then = 0, looked = 0, late = 0;
   function measure() {
     if (story.hidden) return;
     const s = innerWidth + "x" + $("cover").offsetHeight; if (s !== size) { size = s; buildFlight(); buildStreet(); buildTree(); }
@@ -163,17 +165,23 @@
   }
   function frame() {
     raf = 0; if (story.hidden) return;
-    const vh = innerHeight; let more = false;
+    const vh = innerHeight, now = performance.now(), ease = 1 - Math.pow(.76, Math.min(60, now - then) / 16.7); let more = false; then = now;
     for (const a of acts) {
       const raw = (scrollY - a.top) / a.len; a.goal = clamp(raw, 0, 1);
       if (raw < -vh / a.len - .05 && a.cur >= 0 || raw > 1 + vh / a.len + .05 && a.cur >= 0) { a.cur = a.goal; continue; }
       const gap = a.goal - a.cur;
       if (Math.abs(gap) < .0004) { if (gap) a.cur = a.goal; else continue; }
       else if (a.cur < 0 || Math.abs(gap) > .3 || calm.matches) a.cur = a.goal;
-      else { a.cur += gap * .24; more = true; }
+      else { a.cur += gap * ease; more = true; }
       RUN[a.name](a.cur); (caps[a.name] || []).forEach(c => cap(c[0], a.cur, c[1], c[2], c[3]));
     }
     kid.forEach(k => { const b = k.getBoundingClientRect(); if (b.top < vh * 1.2 && b.bottom > -80) k.style.setProperty("--k", calm.matches ? 1 : seg(vh * .94 - b.top, 0, Math.min(vh * .34, 260)).toFixed(3)); });
+    if (more) raf = requestAnimationFrame(frame);
+    // остальное не привязано к кадру: хватает восьми проверок в секунду
+    clearTimeout(late); if (now - looked > 120) look(); else late = setTimeout(look, 130);
+  }
+  function look() {
+    if (story.hidden) return; looked = performance.now(); const vh = innerHeight;
     // ветер слышен на улице и стихает, когда камера влетает в комнату
     if (window.Sound && Sound.on) { const b = $("s-house").getBoundingClientRect(), f = acts[0]; Sound.wind(scrollY < f.top + f.len + vh * .5 ? 1 - seg(f.cur, .55, .8) : b.top < vh * .6 && b.bottom > vh * .4 ? .7 : 0); }
     const end = $("s-end").getBoundingClientRect().top, desk = $("s-letter").getBoundingClientRect(), busy = goes.some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && getComputedStyle(b).visibility === "visible"; }) || heads.some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < 72 && r.right > innerWidth - 190; });
@@ -181,11 +189,13 @@
     // значок звука уступает место строчке, которая проезжает под ним
     const nook = snd.offsetLeft + 56, foot = snd.offsetTop + 52;
     snd.classList.toggle("off", scrollY > vh * .7 && lines.some(l => { const r = l.getBoundingClientRect(); if (r.bottom < 4 || r.top > foot || r.left > nook) return false; const c = getComputedStyle(l.closest(".cap") || l); if (c.visibility !== "visible" || +c.opacity < .1) return false; const g = document.createRange(); g.selectNodeContents(l); return [...g.getClientRects()].some(q => q.width > 2 && q.bottom > 4 && q.top < foot && q.left < nook); }));
-    if (more) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function reset() { measure(); acts.forEach(a => a.cur = -1); ajar = torn = lit = null; wake(); }
-  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", () => { measure(); acts.forEach(a => a.cur = -1); wake(); });
+  addEventListener("scroll", wake, { passive: true }); 
+  // Когда на телефоне прячется адресная строка, браузер шлёт resize прямо во время прокрутки. Размер сцен при этом не меняется, пересчитывать нечего.
+  let turn = innerWidth + "x" + $("cover").offsetHeight;
+  addEventListener("resize", () => { const now = innerWidth + "x" + $("cover").offsetHeight; if (now !== turn || wide.matches) { turn = now; measure(); acts.forEach(a => a.cur = -1); } wake(); });
 
   // ---------- письма-примеры ----------
   const street = $("street"), box = $("postbox"), read = new Set(); let at = 0, mine = false;
@@ -201,6 +211,15 @@
     const free = Array.from({ length: h.x.length * h.y.length }, (_, i) => i).filter(i => !h.letters.includes(i) && i !== h.mine);
     [...free.slice(0, read.size), ...(mine ? [h.mine] : [])].forEach(i => { const w = document.createElement("i"); w.className = "win on"; place(w, h, i); street.append(w); });
     if (mine) { const s = spot(h, h.mine), t = document.createElement("span"); t.className = "yours"; t.textContent = window.TEXTS[document.documentElement.lang].say.yourWindow; t.style.left = (s.x + h.w / 2) / h.W * 100 + "%"; t.style.top = (s.y + h.h + 14) / h.H * 100 + "%"; street.append(t); }
+    glowStreet(h);
+  }
+  // мягкий свет в окнах с непрочитанными письмами
+  function glowStreet(h) {
+    const home = street.parentNode; all(".pulse", home).forEach(e => e.remove()); if (calm.matches || !street.offsetWidth) return;
+    for (const half of [0, 1]) {
+      const g = node("i", "pulse"), spots = h.letters.filter((_, i) => i % 2 === half && !read.has(i)).map(i => { const s = spot(h, i); return `radial-gradient(${(h.w * .8 / h.W * 100).toFixed(2)}% ${(h.h * .9 / h.H * 100).toFixed(2)}% at ${((s.x + h.w / 2) / h.W * 100).toFixed(2)}% ${((s.y + h.h / 2) / h.H * 100).toFixed(2)}%, rgb(255 214 130 / .34), transparent)`; });
+      if (!spots.length) continue; g.setAttribute("aria-hidden", "true"); g.style.cssText = `left:${street.offsetLeft}px;top:${street.offsetTop}px;width:${street.offsetWidth}px;height:${street.offsetHeight}px`; g.style.backgroundImage = spots.join(","); street.after(g);
+    }
   }
   function openLetter(i) {
     const l = letters()[i]; at = i; read.add(i); noise("turn");
@@ -222,16 +241,17 @@
   const BULBS = [["255,84,58", [112, 60, 94, 106, 125, 107, 104, 136, 83, 219, 50, 297, 56, 265, 82, 297, 92, 371, 67, 374, 121, 270, 120, 363, 158, 346, 112, 318]], ["255,170,52", [111, 21, 96, 74, 105, 96, 114, 148, 109, 184, 62, 222, 106, 228, 84, 288, 134, 314, 80, 353, 35, 307, 135, 363, 45, 359]], ["126,232,120", [120, 84, 90, 148, 102, 171, 67, 219, 62, 276, 109, 285, 69, 337, 103, 364, 26, 339, 148, 277, 138, 330]], ["255,236,150", [103, 40, 115, 92, 115, 105, 84, 169, 128, 145, 91, 231, 57, 284, 41, 260, 96, 289, 123, 336, 92, 360, 138, 244]]];
   const garland = haze => {
     const g = document.createElement("i"), R = haze ? 24 : 14; g.className = haze ? "garland haze" : "garland";
-    for (const [rgb, at] of BULBS) {
-      const cv = document.createElement("canvas"), c = cv.getContext("2d"); cv.width = 200; cv.height = 400;
+    // на телефоне цвета мигают по два, размытые огни на стекле просто горят: так вчетверо меньше слоёв
+    const per = haze ? 4 : wide.matches ? 1 : 2; let cv, c;
+    BULBS.forEach(([rgb, at], n) => {
+      if (n % per === 0) { cv = document.createElement("canvas"); c = cv.getContext("2d"); cv.width = 200; cv.height = 400; g.append(cv); }
       for (let i = 0; i < at.length; i += 2) {
         const [x, y] = [at[i], at[i + 1]], r = c.createRadialGradient(x, y, 0, x, y, R);
         if (haze) r.addColorStop(0, `rgba(${rgb},.9)`), r.addColorStop(.3, `rgba(${rgb},.42)`);
         else r.addColorStop(0, "rgba(255,250,232,1)"), r.addColorStop(.17, `rgba(${rgb},1)`), r.addColorStop(.32, `rgba(${rgb},.5)`);
         r.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = r; c.fillRect(x - R, y - R, 2 * R, 2 * R);
       }
-      g.append(cv);
-    }
+    });
     return g;
   };
   // на замёрзшем окне огни ещё и просвечивают сквозь иней мягкими пятнами
@@ -246,13 +266,13 @@
     const [W, H, at] = wide.matches ? LAMPS.long : LAMPS.tall, cut = wide.matches ? .78 : .76, w = Math.round(W * (1 - cut)), h = Math.round(H * .92), R = wide.matches ? 26 : 38;
     all(".room").forEach(room => {
       let g = room.querySelector(".tree"); if (!g) { g = node("i", "tree"); g.setAttribute("aria-hidden", "true"); room.querySelector(".wall").after(g); } g.textContent = "";
+      const per = wide.matches ? 1 : 2; let cv, c;
       BULBS.forEach(([rgb], n) => {
-        const cv = node("canvas"), c = cv.getContext("2d"); cv.width = w; cv.height = h;
+        if (n % per === 0) { cv = node("canvas"); c = cv.getContext("2d"); cv.width = w; cv.height = h; g.append(cv); }
         for (let i = n * 2; i < at.length; i += 8) {
           const x = at[i] - W * cut, y = at[i + 1], r = c.createRadialGradient(x, y, 0, x, y, R);
           r.addColorStop(0, "rgba(255,250,232,1)"); r.addColorStop(.15, `rgba(${rgb},1)`); r.addColorStop(.3, `rgba(${rgb},.55)`); r.addColorStop(.6, `rgba(${rgb},.18)`); r.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = r; c.fillRect(x - R, y - R, 2 * R, 2 * R);
         }
-        g.append(cv);
       });
     });
   }
@@ -301,8 +321,8 @@
     for (const t of ["pointerup", "pointercancel", "pointerleave"]) frost.addEventListener(t, () => { last = null; });
   });
 
-  const watch = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle("idle", !x.isIntersecting)), { rootMargin: "200px 0px" });
-  all("#tale > section").forEach(x => { x.classList.add("idle"); watch.observe(x); });
+  const watch = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle("idle", !x.isIntersecting)), { rootMargin: "100% 0px" });
+  [$("open"), ...all("#tale > section")].forEach(x => { if (x !== $("open")) x.classList.add("idle"); watch.observe(x); });
 
   new IntersectionObserver((l, o) => { if (window.Sound && Sound.on && l.some(x => x.isIntersecting)) { o.disconnect(); noise("dog", { wait: .3 }); } }, { threshold: .5 }).observe($("roomB"));
 

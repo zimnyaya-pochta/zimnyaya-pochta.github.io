@@ -24,6 +24,7 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / .45), 0 16px 34px rgb(0 0 0 / .5); }
 
 /* ---------- дом ---------- */
+#flight { will-change: transform; }
 .house { position: absolute; aspect-ratio: 2 / 3; background: url(../img/house.webp) 0 0 / 100% 100%; transform-origin: 0 0; --lit: url(../img/house-lit.webp); }
 .win { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--w) * 100%); height: calc(var(--h) * 100%); padding: 0; border: 0;
   background-color: transparent; background-image: var(--lit); background-size: calc(100% / var(--w)) calc(100% / var(--h)); background-position: calc(var(--x) / (1 - var(--w)) * 100%) calc(var(--y) / (1 - var(--h)) * 100%); background-repeat: no-repeat;
@@ -39,16 +40,16 @@
 .room .sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .frost { touch-action: pan-y; cursor: grab; }
 .garland { position: absolute; left: 54.65%; width: 23.26%; top: 39.1%; aspect-ratio: 1 / 2; pointer-events: none; opacity: .5; }
-.garland.haze { opacity: .4; }
+.garland.haze { opacity: .3; } .garland.haze canvas { animation: none; }
 .garland canvas { opacity: .8; animation: garland 3.6s ease-in-out infinite; }
 .garland canvas:nth-child(2) { animation-delay: -.9s; } .garland canvas:nth-child(3) { animation-delay: -1.8s; } .garland canvas:nth-child(4) { animation-delay: -2.7s; }
 @keyframes garland { 0%, 24%, 100% { opacity: 1; } 40%, 84% { opacity: .06; } }
 .room .fig { width: auto; pointer-events: none; filter: drop-shadow(0 6px 7px rgb(0 0 0 / .5)); transform: translateX(-50%); left: 47.4%; }
 .f7 { height: 43%; bottom: 25%; } .f17 { height: 47%; bottom: 21.5%; } .f27 { height: 45%; bottom: 21%; } .f34 { height: 34%; bottom: 21%; } .f41 { height: 49%; bottom: 21%; }
 .room .f17 { left: 40%; } .room .f34 { left: 46%; }
-.room .dim { inset: 0; background: #0A1626; mix-blend-mode: multiply; opacity: 0; pointer-events: none; }
+.room .dim { inset: 0; background: #050B14; opacity: 0; pointer-events: none; }
 .room .shade { left: 0; right: 0; bottom: -12%; height: 52%; pointer-events: none; background: linear-gradient(transparent, rgb(20 8 6 / .72) 46%, #150907 78%); }
-.room .glow { left: 20%; width: 40%; aspect-ratio: 1; bottom: 32%; border-radius: 50%; background: radial-gradient(closest-side, rgb(150 200 255 / .5), rgb(110 160 230 / .16) 55%, transparent); mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+.room .glow { left: 20%; width: 40%; aspect-ratio: 1; bottom: 32%; border-radius: 50%; background: radial-gradient(closest-side, rgb(170 212 255 / .4), rgb(130 175 240 / .13) 55%, transparent); opacity: 0; pointer-events: none; }
 @media (min-aspect-ratio: 1/1) {
   .room { --W: max(100vw, 150 * var(--lvh)); height: calc(var(--W) / 1.5); left: calc((100vw - var(--W)) * .5); top: calc((100 * var(--lvh) - var(--W) / 1.5) * .35); }
   .room .wall { background-image: url(../img/room-l.webp); }
@@ -71,15 +72,15 @@
 .port { position: absolute; inset: 0; z-index: 2; opacity: 0; visibility: hidden; background: #1a100c; transform-origin: 0 0; will-change: transform; transition: opacity .5s, visibility 0s .5s; }
 .port.on, .rim.on { opacity: 1; visibility: visible; transition: opacity .5s; }
 /* издалека в окне видны тёплый свет и силуэт Мити */
-.warm { inset: 0; opacity: var(--far, 1); background: repeating-linear-gradient(90deg, transparent 0 1.6%, rgb(150 66 6 / .34) 2.6% 3.4%, transparent 4.6%), radial-gradient(34% 26% at 47.4% 46%, #FFDD62, #FBB53A 55%, #D9791F); }
-.room .sil { aspect-ratio: 449 / 1382; opacity: var(--sil, 1); filter: none; background: #42200E; -webkit-mask: url(../img/child.webp) 0 0 / 100% 100%; mask: url(../img/child.webp) 0 0 / 100% 100%; }
+.warm { inset: 0; background: repeating-linear-gradient(90deg, transparent 0 1.6%, rgb(150 66 6 / .34) 2.6% 3.4%, transparent 4.6%), radial-gradient(34% 26% at 47.4% 46%, #FFDD62, #FBB53A 55%, #D9791F); }
+.room .sil { aspect-ratio: 449 / 1382; filter: none; background: #42200E; -webkit-mask: url(../img/child.webp) 0 0 / 100% 100%; mask: url(../img/child.webp) 0 0 / 100% 100%; }
 /* рама этого окна: наружная часть и створки, которые исчезают, когда подлетаем */
 .rim { position: absolute; left: 0; top: 0; z-index: 2; transform-origin: 0 0; opacity: 0; visibility: hidden; background: url(../img/rim.webp) 0 0 / 100% 100%; will-change: transform; }
-.rim i { position: absolute; inset: 0; background: url(../img/sash.webp) 0 0 / 100% 100%; opacity: var(--far, 1); }
+.rim i { position: absolute; inset: 0; background: url(../img/sash.webp) 0 0 / 100% 100%; }
 @media (min-aspect-ratio: 1/1) { .hello .hi { font-size: 26px; } .rim { background-image: url(../img/rim-l.webp); } .rim i { background-image: url(../img/sash-l.webp); } .warm { background: repeating-linear-gradient(90deg, transparent 0 1%, rgb(150 66 6 / .34) 1.6% 2.1%, transparent 2.8%), radial-gradient(24% 42% at 56.5% 60%, #FFDD62, #FBB53A 55%, #D9791F); } }
 .flurry { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 #cover .cap { z-index: 6; }
-#cap1::before { content: ""; position: absolute; z-index: -1; inset: -70px -100vw -200px; background: linear-gradient(transparent, rgb(8 20 38 / .88) 58%); }
+#cap1::before { content: ""; position: absolute; z-index: -1; inset: -70px -50vw -200px; background: linear-gradient(transparent, rgb(8 20 38 / .88) 58%); }
 #story.leaving #tale, #story.leaving .quick { display: none; } #story.leaving #open { height: calc(100 * var(--lvh)); }
 
 /* ---------- 2. письмо на столе ---------- */
@@ -102,7 +103,7 @@
 .icebox { position: absolute; aspect-ratio: 4 / 5; border-radius: 22px; perspective: 1500px; background: #D9CDB0; box-shadow: 0 30px 60px rgb(0 0 0 / .55), 0 0 0 9px #C9BC9C, 0 0 0 11px #8d8265; }
 .icebox > * { position: absolute; }
 .cold { inset: 0; border-radius: 16px; background: url(../img/freezer.webp) 50% / cover; }
-.cold::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 46% 50%, rgb(210 240 255 / .4), transparent); mix-blend-mode: screen; animation: hum 2.8s ease-in-out infinite alternate; }
+.cold::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 46% 50%, rgb(214 242 255 / .34), transparent); animation: hum 2.8s ease-in-out infinite alternate; }
 @keyframes hum { from { opacity: .35; } }
 .door { inset: -5px; transform-origin: 100% 50%; transform-style: preserve-3d; z-index: 3; }
 .door i { position: absolute; inset: 0; border-radius: 20px; background: url(../img/door.webp) 50% / 101% 101%; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
@@ -118,7 +119,7 @@
 .wallpaper { background: #203A42 url(../img/wallpaper.jpg) 50% 0 / 300px; }
 .wallpaper::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 56%, rgb(255 190 90 / .2), transparent 60%), radial-gradient(110% 80% at 50% 55%, transparent 25%, rgb(5 14 20 / .8)); }
 .wallpaper .cap { bottom: auto; }
-.cal { --c: min(80vw, 35.5 * var(--vh)); position: absolute; z-index: 2; left: 50%; bottom: calc(100 * var(--lvh) - 100 * var(--vh) + 22px); width: var(--c); aspect-ratio: 760 / 1452; margin-left: calc(var(--c) / -2); padding: 0; border: 0; cursor: pointer; color: var(--green); background: url(../img/calendar.webp) 0 0 / 100% 100%; filter: drop-shadow(0 14px 22px rgb(0 0 0 / .55)); perspective: 1100px; container-type: inline-size; -webkit-tap-highlight-color: transparent; --ring: #FFF3DA; }
+.cal { --c: min(80vw, 35.5 * var(--vh)); position: absolute; z-index: 2; left: 50%; bottom: calc(100 * var(--lvh) - 100 * var(--vh) + 22px); width: var(--c); aspect-ratio: 760 / 1452; margin-left: calc(var(--c) / -2); padding: 0; border: 0; cursor: pointer; color: var(--green); background: url(../img/calendar.webp) 0 0 / 100% 100%; box-shadow: 0 14px 30px rgb(0 0 0 / .5); perspective: 1100px; container-type: inline-size; -webkit-tap-highlight-color: transparent; --ring: #FFF3DA; }
 .leaf { position: absolute; left: 5.9%; right: 6.1%; top: 47.9%; height: 46.6%; transform-origin: 20% 0; text-align: center; background: #EFE3C6 url(../img/paper-cream.jpg) 50% / 170%; box-shadow: 0 1px 1px rgb(60 40 10 / .5); display: flex; flex-direction: column; align-items: center; padding: 3cqw 6cqw; will-change: transform; }
 .leaf b { font: 400 35cqw/1 var(--head); letter-spacing: -.02em; }
 .leaf i { font: 700 7.4cqw/1 var(--text); letter-spacing: .06em; text-transform: uppercase; }
@@ -143,7 +144,7 @@
 
 /* ---------- 6. лампа ---------- */
 .dark, .pool { position: absolute; inset: 0; pointer-events: none; }
-.dark { background: #040A10; opacity: .88; z-index: 1; } .pool { z-index: 2; opacity: 0; background: radial-gradient(70% 55% at 34% 20%, rgb(255 196 96 / .38), transparent); mix-blend-mode: screen; }
+.dark { background: #040A10; opacity: .88; z-index: 1; } .pool { z-index: 2; opacity: 0; background: radial-gradient(70% 55% at 34% 20%, rgb(255 200 104 / .3), transparent); }
 /* листок лежит ровно посередине стола, заголовок стоит над ним */
 #s-lamp .pin { display: grid; grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr); justify-items: center; padding: 16px var(--side) calc(100 * var(--lvh) - 100 * var(--vh) + 16px); }
 #s-lamp .cap { position: relative; inset: auto; grid-area: 1 / 1; align-self: end; margin-bottom: var(--obj); }
@@ -158,8 +159,9 @@
 #street { position: relative; left: 50%; width: 108vw; margin: -20px 0 0 -54vw; -webkit-mask: linear-gradient(transparent, #000 9%, #000 90%, transparent); mask: linear-gradient(transparent, #000 9%, #000 90%, transparent); }
 #street button { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity .5s, scale .3s; }
 #street button:focus-visible { outline: 0; -webkit-mask: none; mask: none; box-shadow: 0 0 0 3px #FFF3DA; }
-#street button:not(.read) { animation: call 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -.37s); }
-@keyframes call { from { filter: brightness(.86); } to { filter: brightness(1.22); } }
+/* непрочитанные письма зовут: два слоя мягкого света поверх дома вместо отдельного фильтра на каждом окне */
+.pulse { position: absolute; z-index: 1; pointer-events: none; animation: call 2.4s ease-in-out infinite alternate; } .pulse + .pulse { animation-delay: -1.7s; }
+@keyframes call { from { opacity: 0; } }
 @media (hover: hover) { #street button:hover { scale: 1.06; } }
 .mail-mark { position: absolute; left: 50%; bottom: 13%; width: 30%; aspect-ratio: 1.5; margin-left: -15%; background: #F6EAD0 linear-gradient(to bottom right, transparent 48%, rgb(120 70 20 / .7) 49% 52%, transparent 53%) 0 0 / 50% 62% no-repeat; background-image: linear-gradient(to bottom right, transparent 47%, rgb(142 26 30 / .9) 48% 54%, transparent 55%), linear-gradient(to bottom left, transparent 47%, rgb(142 26 30 / .9) 48% 54%, transparent 55%); background-position: 0 0, 100% 0; background-size: 50% 62%; box-shadow: 0 1px 3px rgb(0 0 0 / .6); transition: opacity .3s; }
 .read .mail-mark { opacity: 0; }
@@ -274,7 +276,6 @@ footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-i
 .p17 .yr, .p34 .yr { left: auto; right: 6px; } .phone .yr { bottom: calc(100% + 6px); }
 /* всё ещё там: слова видны ярче, когда зажигается лампа */
 #s-lamp .mid { width: auto; max-width: none; translate: none; }
-#s-lamp .lock span { opacity: calc(.3 + var(--on, 0) * .7); }
 /* загляните в чужие окна */
 #s-house .txt { text-align: center; } #s-house .txt p { max-width: 560px; margin-inline: auto; }
 /* почта снова работает */
@@ -287,15 +288,18 @@ footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-i
 
 /* то, чего сейчас не видно, не двигается */
 .idle, .idle * { animation-play-state: paused !important; }
+/* сцены дальше экрана вверх и вниз не рисуются совсем: телефону не нужно держать их слои в памяти */
+.act.idle .pin, .act.idle .pin * { visibility: hidden !important; } .idle .pulse { display: none; }
 
 @media (max-aspect-ratio: 1/1) {
+  .room .fig { filter: none; }
   .lock [data-t="o2"] { text-wrap: wrap; white-space: normal; }
   #s-end .fin { margin-top: calc(80 * var(--lvh)); }
   #s-post .icebox { top: calc(var(--ftop) + 11px); }
   /* ножки холодильника */
   .fridge::after { content: ""; position: absolute; left: 34px; right: 34px; top: 100%; height: 10px; background: linear-gradient(90deg, #2A2620 0 26px, transparent 26px calc(100% - 26px), #2A2620 calc(100% - 26px)); }
   /* ёлка стоит у правого края экрана, даже если комната шире него */
-  .tree { width: 24%; left: calc(100vw - (100vw - var(--W)) * .42 - var(--W) * .24); background: url(../img/tree.webp) 0 0 / 100% auto no-repeat; transform: translateX(var(--tree, 0px)); }
+  .tree { width: 24%; left: calc(100vw - (100vw - var(--W)) * .42 - var(--W) * .24); background: url(../img/tree.webp) 0 0 / 100% auto no-repeat; }
   /* заголовок и календарь стоят одной группой */
   .wallpaper { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--obj); padding: 64px 0 calc(100 * var(--lvh) - 100 * var(--vh) + 16px); }
   .wallpaper #wait { position: relative; }
