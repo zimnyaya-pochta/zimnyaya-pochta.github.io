@@ -99,8 +99,10 @@
   function fitFridge() {
     if (wide.matches) return ["--ice", "--ftop", "--card"].forEach(v => post.style.removeProperty(v));
     const cs = all(".cap", post), H = document.querySelector("#cover .scene").offsetHeight, pad = parseFloat(getComputedStyle(post).getPropertyValue("--pad")), rest = 22 + 8 + 2 * pad + 10; let ice = Math.min(innerWidth * .86, 460), tall = 0;
-    // ширина подписи зависит от морозилки, поэтому размер подбирается за несколько шагов
-    for (let i = 0; i < 4; i++) { post.style.setProperty("--ice", ice + "px"); card = cs.map(c => c.offsetHeight); tall = Math.max(...card); ice = Math.max(innerWidth * .5, Math.min(innerWidth * .86, 460, (H - 32 - rest - tall) / 1.25)); }
+    // чем уже морозилка, тем длиннее подпись под ней, поэтому берём самую широкую, при которой всё помещается, а если такой нет, самую удачную
+    let best = Infinity, pick = ice;
+    for (const low = innerWidth * .5; ice >= low; ice -= 8) { post.style.setProperty("--ice", ice + "px"); tall = Math.max(...cs.map(c => c.offsetHeight)); const over = ice * 1.25 + tall + rest + 32 - H; if (over < best) { best = over; pick = ice; } if (over <= 0) break; }
+    ice = pick;
     post.style.setProperty("--ice", ice + "px"); card = cs.map(c => c.offsetHeight); post.style.setProperty("--ftop", Math.max(8, (H - rest - Math.max(...card) - ice * 1.25) / 2) + "px");
   }
   function freezer(p) {
