@@ -53,6 +53,7 @@
     if (!AI.url) return;
     document.querySelector("[data-t=safe]").textContent = Paper.glue(say("safeAi")); document.querySelector("[data-t=g6]").textContent = Paper.glue(say("g6Ai"));
   }
+  const mark = name => { if (window.Stats) Stats.goal(name); }; // цель без текста письма (js/stats.js)
   const noise = (name, o) => { if (window.Sound) Sound.play(name, o); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
     speak(lang === "ru" ? "en" : "ru");
@@ -292,7 +293,7 @@
     e.preventDefault();
     if (!$("seal").hidden) return;
     if (!check([["name", say("noName")], ["wish", say("noWish")]])) return;
-    previous = null; prepareAnswer();
+    previous = null; prepareAnswer(); mark("letter_ready");
     if (calm.matches || !document.body.animate) { if (window.Story) Story.lit(); return go("reply"); }
     const run = ++sealing; $("sealBtn").disabled = true;
     let img = null;
@@ -460,6 +461,7 @@
       const can = canShare(blob, CARD);
       $("shareWrap").hidden = !can;
       $("doneText").textContent = say(can ? "doneShare" : "doneSave");
+      mark("card_ready");
       setCard(true); scrollTo(0, 0); screens.hint.querySelector(".done h2").focus({ preventScroll: true });
     } catch (x) { $("hintMsg").textContent = say("retry"); }
     b.disabled = false;

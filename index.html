@@ -204,14 +204,14 @@
     <div class="fin">
       <h2 class="lock"><b data-t="h1">А собака</b> <span data-t="h2">всё-таки появилась</span></h2>
       <p data-t="h3">Письмо шло двадцать семь лет. Ваше дойдёт быстрее.</p>
-      <form class="hello squared" id="helloForm" novalidate>
+      <form class="hello squared ym-disable-keys ym-disable-submit ym-hide-content" id="helloForm" novalidate>
         <p class="hi" data-t="dear">Дорогой Дедушка Мороз!</p>
         <label for="hello" data-t="name">Меня зовут</label>
         <input class="line" id="hello" autocomplete="off" spellcheck="false" enterkeyhint="go">
         <div class="tk go"><button class="btn" type="submit" data-t="cta3">Продолжить письмо</button></div>
       </form>
     </div>
-    <footer><p class="by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p><button class="lk" type="button" data-lang lang="en">English</button></footer>
+    <footer><p class="by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p><button class="lk" type="button" data-lang lang="en">English</button><button class="lk" type="button" id="statAgain" data-t="st6" hidden>Настройки статистики</button></footer>
   </section>
 </div>
 <button class="quick" type="button" id="quick" data-write data-t="start" hidden>Написать письмо</button>
@@ -222,7 +222,7 @@
 <main class="screen editor" data-screen="edit" hidden>
   <div class="table" aria-hidden="true"></div>
   <button class="back" type="button" data-go="cover" data-t="back">К истории</button>
-  <form class="wrap" id="letter" novalidate>
+  <form class="wrap ym-disable-keys ym-disable-submit ym-hide-content" id="letter" novalidate>
     <div class="undo" id="undo" role="status" hidden>
       <p data-t="undoText">Это новый лист. Прежнее письмо ещё можно вернуть.</p>
       <button class="lk" type="button" id="undoBtn" data-t="undo">Вернуть письмо</button>
@@ -287,12 +287,12 @@
       <img class="wax2" src="img/seal.webp" alt="">
       <div class="say">
         <h2 class="kick" tabindex="-1" data-t="kick">Вам ответ</h2>
-        <blockquote id="answer"></blockquote>
+        <blockquote class="ym-hide-content" id="answer"></blockquote>
         <p class="sign" data-t="sign">Твой Дед Мороз</p>
         <div class="tk"><button class="btn" type="button" id="toHint" data-t="toHint">Намекнуть на подарок</button></div>
       </div>
       <div class="mine">
-        <button class="thumb" type="button" id="thumb" aria-label="Посмотреть своё письмо" data-t-aria-label="thumb"><img id="thumbImg" alt=""></button>
+        <button class="thumb ym-hide-content" type="button" id="thumb" aria-label="Посмотреть своё письмо" data-t-aria-label="thumb"><img id="thumbImg" alt=""></button>
         <div class="tk"><button class="btn green" type="button" id="saveLetter" data-t="saveLetter">Скачать своё письмо</button></div>
         <div class="two">
           <button class="lk" type="button" id="editLetter" data-t="edit">Изменить</button>
@@ -312,7 +312,7 @@
   <div class="wrap">
     <section class="card paper">
       <div class="edge"></div>
-      <form id="hintForm" novalidate>
+      <form class="ym-disable-keys ym-disable-submit ym-hide-content" id="hintForm" novalidate>
         <h2 class="lock" tabindex="-1"><b data-t="hint1">Намекнуть</b> <span data-t="hint2">на подарок</span></h2>
         <p class="safe" data-t="hintSafe">Получится открытка с поручением от Деда Мороза. На неё попадут только эти три строки, само письмо останется при вас.</p>
         <div class="field">
@@ -349,7 +349,7 @@
         </div>
       </div>
     </section>
-    <div class="shot"><canvas id="cardView" width="1080" height="1920" role="img" aria-label="Предпросмотр открытки" data-t-aria-label="preview"></canvas><button type="button" id="cardBig" aria-label="Увеличить открытку" data-t-aria-label="bigger" hidden><img id="cardImg" alt=""></button></div>
+    <div class="shot ym-hide-content"><canvas id="cardView" width="1080" height="1920" role="img" aria-label="Предпросмотр открытки" data-t-aria-label="preview"></canvas><button type="button" id="cardBig" aria-label="Увеличить открытку" data-t-aria-label="bigger" hidden><img id="cardImg" alt=""></button></div>
   </div>
 </main>
 </div>
@@ -375,7 +375,7 @@
 <!-- ПИСЬМО В PNG -->
 <dialog id="letterBox" aria-labelledby="letterTitle">
   <h2 id="letterTitle" tabindex="-1" data-t="boxTitle">Ваше письмо</h2>
-  <img class="pic" id="letterImg" alt="">
+  <img class="pic ym-hide-content" id="letterImg" alt="">
   <div class="tk"><button class="btn green" type="button" id="saveAgain" data-t="png">Скачать PNG</button></div>
   <div class="tk" id="shareLetterWrap"><button class="btn" type="button" id="shareLetter" data-t="share">Поделиться</button></div>
   <p class="msg" id="boxMsg" role="status"></p>
@@ -396,6 +396,19 @@
 <!-- ОТКРЫТКА КРУПНО -->
 <dialog id="zoom" aria-label="Открытка крупно" data-t-aria-label="big"><button type="button" id="zoomOut" aria-label="Закрыть" data-t-aria-label="shut"><img id="zoomImg" alt=""></button></dialog>
 
+<!-- СОГЛАСИЕ НА СТАТИСТИКУ (js/stats.js), видно, только когда вписан номер счётчика -->
+<div class="statbar" id="statbar" role="region" aria-label="Статистика" data-t-aria-label="st0" hidden>
+  <p data-t="st1">Посчитать ваш визит? Яндекс Метрика поставит куки, но письмо не увидит.</p>
+  <div><button type="button" id="statYes" data-t="st2">Можно</button><button type="button" id="statNo" data-t="st3">Не надо</button><button class="lk" type="button" id="statInfo" data-t="st4">Подробнее</button></div>
+</div>
+<dialog id="statmore" aria-labelledby="statTitle">
+  <h2 id="statTitle" data-t="st0">Статистика</h2>
+  <p data-t="st7">Если вы согласились, сайт подключает Яндекс Метрику. Она ставит куки и получает адрес страницы, IP-адрес, данные о браузере и устройстве, время на сайте и нажатия на кнопки. Это нужно, чтобы понять, сколько людей пишут письма и где им неудобно.</p>
+  <p data-t="st8">Имя, текст письма, ответ и подарок в Метрику не передаются. Запись экрана выключена.</p>
+  <p data-t="st9">Если вы отказались, счётчик не загружается. Передумать можно внизу страницы, кнопка «Настройки статистики».</p>
+  <p><span data-t="st10">Вопросы автору сайта:</span> <a href="https://t.me/zirae_l" target="_blank" rel="noopener">Telegram</a></p>
+  <button class="lk" type="button" id="statClose" data-t="st11">Закрыть</button>
+</dialog>
 <script src="js/texts.js"></script>
 <script src="js/texts-en.js"></script>
 <script src="js/reply-en.js"></script>
@@ -403,6 +416,7 @@
 <script src="js/paper.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/sound.js"></script>
+<script src="js/stats.js"></script>
 <script src="js/app.js"></script>
 <script src="js/story.js"></script>
 <script src="js/load.js"></script>
