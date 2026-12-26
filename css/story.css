@@ -45,7 +45,7 @@
 .garland canvas:nth-child(2) { animation-delay: -.9s; } .garland canvas:nth-child(3) { animation-delay: -1.8s; } .garland canvas:nth-child(4) { animation-delay: -2.7s; }
 @keyframes garland { 0%, 24%, 100% { opacity: 1; } 40%, 84% { opacity: .06; } }
 .room .fig { width: auto; pointer-events: none; filter: drop-shadow(0 6px 7px rgb(0 0 0 / .5)); transform: translateX(-50%); left: 47.4%; }
-.f7 { height: 43%; bottom: 25%; } .f17 { height: 47%; bottom: 21.5%; } .f27 { height: 45%; bottom: 21%; } .f34 { height: 34%; bottom: 21%; } .f41 { height: 49%; bottom: 21%; }
+.f7 { height: 43%; bottom: 25%; } .f17 { height: 47%; bottom: 21.5%; } .f27 { height: 48.5%; bottom: 20.5%; } .f34 { height: 34%; bottom: 21%; } .f41 { height: 49%; bottom: 21%; }
 .room .f17 { left: 40%; } .room .f34 { left: 46%; }
 .room .dim { inset: 0; background: #050B14; opacity: 0; pointer-events: none; }
 .room .shade { left: 0; right: 0; bottom: -12%; height: 52%; pointer-events: none; background: linear-gradient(transparent, rgb(20 8 6 / .72) 46%, #150907 78%); }
@@ -55,7 +55,7 @@
   .room .wall { background-image: url(../img/room-l.webp); }
   .room .sky { left: 44.6%; width: 23.8%; top: 5%; height: 46.6%; background-position: 50% 45%; }
   .garland { top: 38.3%; }
-  .room .fig { left: 56.5%; } .f7 { height: 51%; bottom: 11%; } .f17 { height: 57%; bottom: 8%; } .f27 { height: 56%; bottom: 7%; } .f34 { height: 43%; bottom: 7%; } .f41 { height: 60%; bottom: 7%; }
+  .room .fig { left: 56.5%; } .f7 { height: 51%; bottom: 11%; } .f17 { height: 57%; bottom: 8%; } .f27 { height: 59%; bottom: 7%; } .f34 { height: 43%; bottom: 7%; } .f41 { height: 60%; bottom: 7%; }
   .room .f17 { left: 52%; } .room .f34 { left: 55%; }
   .room .shade { left: 0; right: auto; width: 62%; top: 0; bottom: 0; height: auto; background: linear-gradient(90deg, rgb(8 14 18 / .86), rgb(8 14 18 / .5) 55%, transparent); }
   .room .glow { left: 38%; width: 26%; bottom: 22%; }

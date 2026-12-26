@@ -165,7 +165,7 @@ window.TEXTS.en = {
     b6: "By morning", b7: "the letter was gone", b8: "Nobody asked for further proof.",
     c0: "Tear off a calendar page", cm: "December", l1: "The letter is on its way. We're waiting.", l5: "Too early for the tree. We checked, three times.", l12: "A hundred snowflakes, done. The carpet looks snowy too.",
     l20: "The mandarins hang in plain sight. Everybody knows how many are left.", l26: "Found the present behind the fur coat. Not telling anyone.", l30: "One day left. It's the longest one.", l31: "Today!",
-    q17: "Robin at 17: headphones, backpack, eyes on the phone", q27: "Robin at 27: running with bags of gifts, one arm in a coat", q34: "Robin at 34: sitting on a chair, scrolling a phone",
+    q17: "Robin at 17: headphones, backpack, eyes on the phone", q27: "Robin at 27: walking with bags of gifts, checking his watch", q34: "Robin at 34: sitting on a chair, scrolling a phone",
     f0: "Turn on the lamp", w1: "Take a look", w2: "into other windows", w3: "People in this building write to Santa too. Tap a bright window to read the letter.",
     w4: "These are examples.", w5: "We made up the neighbors and their letters. Yours won't appear here, only you can see it.",
     sample: "example", next: "Next window", mineToo: "Write my own", forYou: "For you", nightLine: "By morning the letter was gone",

@@ -14,6 +14,17 @@
   const tidy = s => s.replace(/\s+/g, " ").trim();
   const tidyWish = s => s.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
 
+  // ---------- касание и выделение текста ----------
+  // Chrome на Android по короткому касанию подсвечивает слово и ищет его в Google. Текст становится выделяемым, только когда палец задержался.
+  if (/Android/i.test(navigator.userAgent)) {
+    const root = document.documentElement, picked = () => { const s = getSelection(); return s && !s.isCollapsed; }; let timer = 0;
+    const stop = () => clearTimeout(timer), drop = () => { if (!picked()) root.classList.remove("hold"); };
+    root.classList.add("tap");
+    addEventListener("touchstart", () => { stop(); drop(); timer = setTimeout(() => root.classList.add("hold"), 280); }, { passive: true });
+    addEventListener("touchmove", stop, { passive: true });
+    ["touchend", "touchcancel"].forEach(n => addEventListener(n, () => { stop(); setTimeout(drop, 60); }, { passive: true }));
+  }
+
   // ---------- язык ----------
   // Русские подписи берём прямо из index.html, английские из texts-en.js. Ключи: data-t и data-t-<атрибут>.
   const labels = [];

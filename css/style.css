@@ -13,6 +13,9 @@
 html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { min-height: 100%; background: #14291f url(../img/tartan.jpg) 50% 0 / 620px; font: 500 18px/1.35 var(--text); color: var(--green); overflow-x: hidden; }
 body { overflow-x: clip; }
+/* На Android короткое касание не выделяет слово и не открывает панель Google. Долгое нажатие выделяет текст как обычно (js/app.js). */
+html.tap:not(.hold) body { -webkit-user-select: none; user-select: none; }
+html.tap input, html.tap textarea { -webkit-user-select: text !important; user-select: text !important; }
 img { display: block; width: 100%; height: auto; }
 button, input, textarea { font: inherit; }
 [hidden] { display: none !important; }
