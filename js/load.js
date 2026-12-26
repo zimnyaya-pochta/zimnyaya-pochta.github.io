@@ -12,7 +12,7 @@
   const step = setInterval(() => {
     const late = performance.now() - t0 > 6000;
     if (lit < ORDER.length && (late || lit < Math.floor(ready / all.length * ORDER.length))) { panes[ORDER[lit]].classList.add("on"); lit++; }
-    if ((lit === ORDER.length || late) && !over) { over = true; clearInterval(step); setTimeout(open, 220); }
+    if ((lit === ORDER.length || late) && !over) { over = true; clearInterval(step); setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(open)), 420); }
   }, PACE);
   function open() {
     root.classList.remove("wait"); box.classList.add("out"); setTimeout(() => box.remove(), 550);

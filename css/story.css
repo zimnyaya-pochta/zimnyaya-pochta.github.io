@@ -286,6 +286,9 @@ footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-i
 .tree canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: garland 4.4s ease-in-out infinite; }
 .tree canvas:nth-child(2) { animation-delay: -1.1s; } .tree canvas:nth-child(3) { animation-delay: -2.2s; } .tree canvas:nth-child(4) { animation-delay: -3.3s; }
 
+/* пока окно далеко, из комнаты видны только свет и силуэт, остальное не рисуется */
+.port.far .room > :not(.warm, .sil), .port.far .sky * { visibility: hidden; }
+
 /* то, чего сейчас не видно, не двигается */
 .idle, .idle * { animation-play-state: paused !important; }
 /* сцены дальше экрана вверх и вниз не рисуются совсем: телефону не нужно держать их слои в памяти */
@@ -293,6 +296,8 @@ footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-i
 
 @media (max-aspect-ratio: 1/1) {
   .room .fig { filter: none; }
+  /* окна дома зажигаются сразу: плавное появление заводило отдельный слой на каждое окно */
+  #flight .win { transition: none; }
   .lock [data-t="o2"] { text-wrap: wrap; white-space: normal; }
   #s-end .fin { margin-top: calc(80 * var(--lvh)); }
   #s-post .icebox { top: calc(var(--ftop) + 11px); }

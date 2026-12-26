@@ -313,7 +313,8 @@ dialog .lk { display: flex; margin: 8px auto 0; }
 @media (max-height: 520px) { #ice { width: 44vh; } #ice, .stage { top: 36%; } .night-line { bottom: 56px; font-size: 22px; } }
 
 /* ================= экран загрузки: дом ночью, окна загораются по одному ================= */
-#dusk { position: fixed; inset: 0; z-index: 90; display: none; place-content: center; justify-items: center; gap: var(--obj); background: radial-gradient(90% 60% at 50% 42%, #1B3352, #0C1A2C 75%); color: #F6EAD0; }
+/* Экран загрузки чуть-чуть прозрачный нарочно: под глухим слоем браузер откладывает рисование сцены, и она потом проступает кусками. */
+#dusk { opacity: .999; will-change: opacity; position: fixed; inset: 0; z-index: 90; display: none; place-content: center; justify-items: center; gap: var(--obj); background: radial-gradient(90% 60% at 50% 42%, #1B3352, #0C1A2C 75%); color: #F6EAD0; }
 html.wait #dusk, #dusk.out { display: grid; }
 #dusk.out { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
 #dusk .wall12 { display: grid; grid-template-columns: repeat(4, clamp(44px, 13vmin, 76px)); gap: clamp(14px, 4vmin, 24px); transition: scale .5s ease-in; }

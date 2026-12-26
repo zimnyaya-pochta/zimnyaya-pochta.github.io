@@ -70,7 +70,7 @@
     const cx = calm.matches ? g.cx : mix(g.cx, g.vw / 2, soft(seg(z, 0, .72))), cy = calm.matches ? g.cy : mix(g.cy, g.vh / 2, soft(seg(z, 0, .72)));
     flight.style.transform = `translate3d(${cx - s * (g.cx - g.left)}px,${cy - s * (g.cy - g.top)}px,0) scale(${s})`;
     // пока окно далеко, в нём тёплый свет и силуэт, ближе проступает сама комната
-    port.classList.toggle("on", p > .05); rim.classList.toggle("on", p > .05 && z < 1); warm.style.opacity = 1 - seg(z, .16, .4); sil.style.opacity = 1 - seg(z, .34, .58); sash.style.opacity = 1 - seg(z, .3, .58);
+    port.classList.toggle("on", p > .05); port.classList.toggle("far", z < .1); rim.classList.toggle("on", p > .05 && z < 1); warm.style.opacity = 1 - seg(z, .16, .4); sil.style.opacity = 1 - seg(z, .34, .58); sash.style.opacity = 1 - seg(z, .3, .58);
     flight.style.visibility = z >= 1 ? "hidden" : ""; flurry.style.opacity = 1 - seg(z, .5, .85);
     const still = calm.matches && z > .2;
     rim.style.visibility = still ? "hidden" : ""; if (still || z >= 1) { port.style.transform = "none"; port.style.clipPath = "none"; slide(0); return; }
@@ -86,7 +86,7 @@
   // Подпись или листок показывается, пока прокрутка между a и b.
   function cap(el, p, a, b, far) {
     const d = Math.min(.045, (b - a) / 4), i = a <= 0 ? 1 : seg(p, a, a + d), o = b >= 1 ? 0 : seg(p, b - d, b), v = i * (1 - o);
-    el.style.opacity = v; el.classList.toggle("on", v > .5);
+    el.style.opacity = v; el.classList.toggle("on", v > .5); if (!el.dataset.at) el.style.visibility = v ? "visible" : "hidden";
     if (far || el.querySelector("button")) el.style.visibility = v > .02 ? "visible" : "hidden";
     el.style.transform = calm.matches ? "" : far ? `translate3d(0,${(1 - soft(i)) * 70 - soft(o) * 40}vh,0)` : `translate3d(0,${(1 - soft(i)) * 34 - soft(o) * 34}px,0)`;
     if (far) el.style.opacity = i > 0 && o < 1 ? 1 - seg(o, .5, 1) : 0;
