@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зимняя почта: письмо Деду Морозу для взрослых</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="description" content="Напишите Деду Морозу, получите ответ и намекните близкому человеку на подарок. Взрослым тоже можно.">
+<meta name="theme-color" content="#0B1C30">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Зимняя почта: письмо Деду Морозу">
+<meta property="og:description" content="Взрослым тоже можно. Напишите письмо, получите ответ и намекните на подарок.">
+<meta property="og:image" content="https://zimnyaya-pochta.github.io/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дед Мороз выглядывает из конверта с надписью «Письмо Деду Морозу»">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="image" href="img/moroz.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/house.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="img/house-l.webp" media="(min-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+<noscript><p style="padding:20px;background:#F6EAD0;font-size:18px">Чтобы написать письмо, включите в браузере JavaScript.</p></noscript>
+<div id="app">
+
+<!-- ОБЛОЖКА -->
+<main id="story" data-screen="cover">
+<section id="open" class="act" data-act="open" style="--len:3.6">
+<div id="cover" class="pin">
+  <div class="house" id="flight" aria-hidden="true"></div>
+  <div class="port" id="port" aria-hidden="true"><div class="room"><div class="sky"><canvas class="snow" width="300" height="450"></canvas></div><div class="wall"></div><img class="fig f7" src="img/child.webp" width="449" height="1382" alt=""></div></div>
+  <canvas class="flurry" id="flurry" aria-hidden="true"></canvas>
+  <div class="cap mid" id="cap1"><h2 class="lock"><b data-t="o1" data-fit="1">Когда-то в каждом окне</b> <span data-t="o2" data-fit="1">ждали чуда</span></h2></div>
+  <div class="cap" id="cap2"><h2 class="lock big7"><b data-t="o3" data-fx="mark">Мите *7* лет</b> <span data-t="o4">и он хочет собаку</span></h2><p data-t="o5">Дело серьёзное. Обычным путём такое не решают, значит, пора писать Деду Морозу.</p></div>
+  <button class="lang" type="button" data-lang lang="en">English</button>
+  <div class="scene">
+    <div class="low">
+      <div class="flap" aria-hidden="true"><i></i><i></i></div>
+      <div class="moroz"><img src="img/moroz.webp" width="1246" height="1375" alt="Дед Мороз подмигивает и прижимает палец к губам" data-t-alt="coverAlt"></div>
+    </div>
+    <div class="high">
+      <img class="fir" src="img/fir.webp" width="1338" height="623" alt="">
+      <div class="toy clock"><img src="img/clock.webp" width="454" height="515" alt=""></div>
+      <div class="toy plane"><img src="img/plane.webp" width="494" height="351" alt=""></div>
+    </div>
+    <div class="low front">
+    <div class="env">
+      <div class="edge"></div>
+      <div class="txt">
+        <h1 tabindex="-1"><b data-t="cover1">Письмо</b> <span data-t="cover2">Деду Морозу</span></h1>
+        <div class="row">
+          <p class="sub" data-t="sub">Взрослым тоже можно.</p>
+          <div class="tk"><button class="btn" type="button" id="start" data-t="start">Написать письмо</button></div>
+        </div>
+      </div>
+      <img class="stamp" src="img/stamp.webp" width="468" height="570" alt="Зимняя почта" data-t-alt="stamp" data-stamp>
+      <svg class="mark" viewBox="0 0 190 90" fill="none" stroke="#2A2A33" stroke-width="2.2" aria-hidden="true"><path d="M8 45a40 40 0 1 0 80 0a40 40 0 1 0-80 0M21 45a27 27 0 1 0 54 0a27 27 0 1 0-54 0M48 28v34M33 36.500l30 17M33 53.500l30-17M43 31l5 5 5-5M43 59l5-5 5 5M92 18q12-8 24 0t24 0 24 0 24 0M95 32q12-8 24 0t24 0 24 0 24 0M95 46q12-8 24 0t24 0 24 0 24 0M95 60q12-8 24 0t24 0 24 0 24 0M92 74q12-8 24 0t24 0 24 0 24 0"/></svg>
+    </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ИСТОРИЯ: начало -->
+<div id="tale">
+
+  <i class="rip r1" style="--x:0px" aria-hidden="true"></i>
+  <section class="desk" id="s-letter">
+    <div class="table" aria-hidden="true"></div>
+    <div class="w">
+      <div class="txt">
+        <h2 class="lock"><b data-t="a1">Раньше Новый год</b> <span data-t="a2">начинался с письма</span></h2>
+      </div>
+      <div class="kid squared">
+        <p class="hi" data-t="k1">Дорогой Дедушка Мороз!</p>
+        <p data-t="k2">Меня зовут Митя, мне 7 лет. В этом году я всех слушаюсь. Почти всегда.</p>
+        <p data-t="k3">Подари мне, пожалуйста, собаку. Если собаку нельзя, то конструктор. Если конструктор нельзя, то собаку.</p>
+        <p data-t="k4">Про вазу ты уже знаешь. Извини.</p>
+        <img src="img/dog.webp" width="560" height="489" alt="Детский рисунок: собака с одним чёрным ухом, звезда и сердце" data-t-alt="k5">
+      </div>
+    </div>
+  </section>
+
+  <i class="rip r2" style="--x:-420px" aria-hidden="true"></i>
+  <section class="act" id="s-post" data-act="post" style="--len:3.3">
+    <div class="pin kitchen">
+      <div class="icebox" role="img" aria-label="Морозилка. Между горошком и пельменями стоит конверт с красной звездой" data-t-aria-label="b5">
+        <div class="cold"></div>
+        <div class="mini"><b></b><u data-t="cover2">Деду Морозу</u></div>
+        <div class="puff"></div>
+        <div class="door"><i></i><i></i></div>
+      </div>
+      <div class="fridge" aria-hidden="true"></div>
+      <div class="cap" data-at="0 .56"><h2 class="lock"><b data-t="b1">У каждой семьи</b> <span data-t="b2">была своя почта</span></h2><p data-t="b3">Наша работала через морозилку. Конверт ставили между горошком и пельменями, дверцу закрывали тихо.</p></div>
+      <div class="cap" data-at=".72 1"><h2 class="lock"><b data-t="b6">Утром</b> <span data-t="b7">письма не было</span></h2><p data-t="b8">Других доказательств никто не требовал.</p><div class="tk go"><button class="btn" type="button" data-write data-t="cta1">Написать, как тогда</button></div></div>
+    </div>
+  </section>
+
+  <i class="rip r3" style="--x:-900px" aria-hidden="true"></i>
+  <section class="act" id="s-cal" data-act="cal" style="--len:4.4">
+    <div class="pin wallpaper">
+      <div class="cap still mid" id="wait"><h2 class="lock"><b data-t="c1">Весь декабрь</b> <span data-t="c2">мы ждали</span></h2></div>
+      <button class="cal" id="cal" type="button" aria-label="Оторвать листок календаря" data-t-aria-label="c0">
+        <span class="leaf"><b>1</b><i data-t="cm">декабря</i><em data-t="l1">Письмо уже в пути. Ждём.</em></span>
+        <span class="leaf"><b>5</b><i data-t="cm">декабря</i><em data-t="l5">Ёлку ставить рано. Проверено, спрашивали трижды.</em></span>
+        <span class="leaf"><b>12</b><i data-t="cm">декабря</i><em data-t="l12">Сто снежинок готовы. Ковёр тоже весь в снегу.</em></span>
+        <span class="leaf pic"><b>20</b><i data-t="cm">декабря</i><em data-t="l20">Мандарины висят на виду. Сколько осталось, знают все.</em><img src="img/avoska.webp" width="460" height="899" alt="" loading="lazy"></span>
+        <span class="leaf pic"><b>26</b><i data-t="cm">декабря</i><em data-t="l26">Подарок нашли за шубой. Никому не говорим.</em><img src="img/wardrobe.webp" width="640" height="959" alt="" loading="lazy"></span>
+        <span class="leaf"><b>30</b><i data-t="cm">декабря</i><em data-t="l30">Остался один день. Он самый длинный.</em></span>
+        <span class="leaf red"><b>31</b><i data-t="cm">декабря</i><em data-t="l31">Сегодня!</em></span>
+      </button>
+    </div>
+  </section>
+
+  <i class="rip r1" style="--x:-760px" aria-hidden="true"></i>
+  <section class="act" id="s-room" data-act="room" style="--len:7">
+    <div class="pin">
+      <div class="room" id="roomA">
+        <div class="sky"><canvas class="snow" width="300" height="450"></canvas><canvas class="frost" width="600" height="900"></canvas></div>
+        <div class="wall"></div>
+        <i class="dim"></i><i class="shade"></i>
+        <img class="fig f7" src="img/child.webp" width="449" height="1382" alt="Ребёнок стоит на табуретке и прижимает ладони к замёрзшему окну" data-t-alt="d6">
+        <img class="fig f17" src="img/teen.webp" width="448" height="1379" alt="Митя в 17 лет: наушники, рюкзак, взгляд в телефон" data-t-alt="q17" loading="lazy">
+        <img class="fig f27" src="img/rush.webp" width="640" height="980" alt="Митя в 27 лет: бежит с пакетами подарков, надевая пальто на ходу" data-t-alt="q27" loading="lazy">
+        <img class="fig f34" src="img/tired.webp" width="700" height="729" alt="Митя в 34 года: сидит на стуле и листает телефон" data-t-alt="q34" loading="lazy">
+        <i class="glow"></i>
+      </div>
+      <div class="cap mid awake" data-at="0 .17"><h2 class="lock"><b data-t="d1">Тридцать первого</b> <span data-t="d2">никто не спал</span></h2><p data-t="d4">Дышали на стекло и протирали кружок. Вдруг он уже во дворе и ищет наш подъезд?</p><p class="note" data-t="d5">Протрите стекло, там двор</p></div>
+      <div class="slate squared p7" data-at=".2 .32"><b class="yr" aria-hidden="true">7</b><p class="age" data-t="p7">Мите 7 лет. Дела на декабрь</p><ol><li class="hit"><span data-t="p71">Ждать чуда</span></li><li><span data-t="p72">Написать Деду Морозу</span></li><li><span data-t="p73">Вырезать сто снежинок</span></li><li><span data-t="p74">Не съесть все мандарины</span></li></ol></div>
+      <div class="cap grew" data-at=".345 .45"><h2 class="lock"><b data-t="e1">А потом мы</b> <span data-t="e2">выросли</span></h2><p data-t="e3">Чудо никто не отменял. Его каждый год сдвигали чуть ниже.</p></div>
+      <div class="slate ruled p17" data-at=".475 .6"><b class="yr" aria-hidden="true">17</b><p class="age" data-t="p17">17 лет. Тетрадь по алгебре</p><ol><li><span data-t="p171">Сдать зачёт</span></li><li class="hit"><span data-t="p172">Ждать чуда на зачёте</span></li><li><span data-t="p173">Решить, где отмечаем</span></li><li><span data-t="p174">Отпроситься у мамы</span></li></ol></div>
+      <div class="slate plan p27" data-at=".625 .76"><b class="yr" aria-hidden="true">27</b><p class="age" data-t="p27">27 лет. Ежедневник</p><ol><li><span data-t="p271">Закрыть год</span></li><li><span data-t="p272">Подарки всем, срочно</span></li><li class="hit"><span data-t="p273">Чудо, если успею</span></li><li><span data-t="p274">Ёлка? Можно без</span></li></ol></div>
+      <div class="slate phone p34" data-at=".785 1"><b class="yr" aria-hidden="true">34</b><p class="age"><b data-t="p34">34 года</b> <span data-t="p34n">31 дело на сегодня</span></p><ul><li><span data-t="p341">Отчёт до обеда</span></li><li><span data-t="p342">Забрать посылку, код 4471</span></li><li><span data-t="p343">Кто режет оливье?</span></li><li><span data-t="p345">Выспаться (с ноября)</span></li><li class="more"><span data-t="p346">ещё 26 дел</span></li><li class="hit"><span data-t="p347">Чудо</span></li></ul></div>
+    </div>
+  </section>
+
+  <i class="rip r2" style="--x:-1150px" aria-hidden="true"></i>
+  <section class="act" id="s-lamp" data-act="lamp" style="--len:2.6">
+    <div class="pin">
+      <div class="table" aria-hidden="true"></div><i class="dark"></i><i class="pool"></i>
+      <div class="cap still mid"><h2 class="lock"><b data-t="f1">Но листок в клетку</b> <span data-t="f2">всё ещё там</span></h2></div>
+      <button class="lk lampkey" type="button" id="lampkey" data-t="f0">Включить лампу</button>
+      <div class="blank squared"><p data-t="f4">Взрослым желать неловко. Мы привыкли планировать, согласовывать и брать по акции. А письмо устроено просто: как вас зовут, как прошёл год и чего хочется.</p><p data-t="f5">На это нужно минут пять и один мандарин.</p><div class="tk go"><button class="btn" type="button" data-write data-t="cta2">Достать чистый листок</button></div></div>
+    </div>
+  </section>
+
+  <i class="rip r3" style="--x:-240px" aria-hidden="true"></i>
+  <section id="s-house">
+    <div class="txt">
+      <h2 class="lock"><b data-t="w1">Загляните</b> <span data-t="w2">в чужие окна</span></h2>
+      <p data-t="w3">В этом доме тоже пишут Деду Морозу. Нажмите на светлое окно и прочитайте письмо.</p>
+      <p class="fair"><b data-t="w4">Это примеры.</b> <span data-t="w5">Жильцов и письма мы придумали. Ваше письмо сюда не попадёт, его видите только вы.</span></p>
+    </div>
+    <div class="house" id="street"></div>
+    <div class="tk go"><button class="btn" type="button" data-write data-t="cta5">Зажечь своё окно</button></div>
+  </section>
+
+  <i class="rip r1" style="--x:-1230px" aria-hidden="true"></i>
+  <section class="s kraft" id="s-how">
+    <div class="w">
+      <h2 class="lock poster"><b data-t="g1" data-fit="1">Почта</b> <span data-t="g2" data-fit="1">снова работает</span></h2>
+      <div class="step one">
+        <img src="img/mailbox.webp" width="388" height="1046" alt="Синий почтовый ящик под снегом, на нём сидит снегирь" data-t-alt="g9" loading="lazy">
+        <div><h3 data-t="g3">Вы пишете письмо</h3><p data-t="g4">Выбираете бумагу и чернила, запечатываете конверт. Желать можно что угодно: море, тишину, премию.</p></div>
+      </div>
+      <div class="step two">
+        <img src="img/arm.webp" width="900" height="428" alt="Рука Деда Мороза в зелёной варежке протягивает конверт с печатью" data-t-alt="g10" loading="lazy">
+        <div><h3 data-t="g5">Дед Мороз отвечает</h3><p data-t="g6">Сразу и с юмором. Ответ подбирает сам сайт, ваше письмо никуда не отправляется.</p></div>
+      </div>
+      <div class="step three">
+        <img src="img/card-ru.webp" width="540" height="960" alt="Открытка с поручением от Деда Мороза: подарить два билета на море" data-t-alt="g11" data-card loading="lazy">
+        <div><h3 data-t="g7">Близкий человек получает намёк</h3><p data-t="g8">На открытке Дед Мороз попросит его об одном новогоднем деле. Вам останется искренне удивиться.</p></div>
+      </div>
+      <div class="tk go"><button class="btn" type="button" data-write data-t="start">Написать письмо</button></div>
+    </div>
+  </section>
+
+  <i class="rip r2" style="--x:-80px" aria-hidden="true"></i>
+  <section id="s-end">
+    <div class="room" id="roomB">
+      <div class="sky"><canvas class="snow" width="300" height="450"></canvas><canvas class="frost" width="600" height="900"></canvas></div>
+      <div class="wall"></div><i class="shade"></i>
+      <img class="fig f41" src="img/adult.webp" width="520" height="1313" alt="Взрослый Митя стоит у окна и держит собаку с одним чёрным ухом" data-t-alt="h4" loading="lazy">
+    </div>
+    <div class="fin">
+      <h2 class="lock"><b data-t="h1">А собака</b> <span data-t="h2">всё-таки появилась</span></h2>
+      <p data-t="h3">Письмо шло двадцать семь лет. Ваше дойдёт быстрее.</p>
+      <form class="hello squared" id="helloForm" novalidate>
+        <p class="hi" data-t="dear">Дорогой Дедушка Мороз!</p>
+        <label for="hello" data-t="name">Меня зовут</label>
+        <input class="line" id="hello" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <div class="tk go"><button class="btn" type="submit" data-t="cta3">Продолжить письмо</button></div>
+      </form>
+    </div>
+    <footer><p data-t="made">Сайт сделала Саша</p><p data-t="privacy">Письмо остаётся на вашем устройстве</p><button class="lk" type="button" data-lang lang="en">English</button></footer>
+  </section>
+</div>
+<button class="quick" type="button" id="quick" data-write data-t="start" hidden>Написать письмо</button>
+<!-- ИСТОРИЯ: конец -->
+</main>
+
+<!-- РЕДАКТОР ПИСЬМА -->
+<main class="screen editor" data-screen="edit" hidden>
+  <div class="table" aria-hidden="true"></div>
+  <button class="back" type="button" data-go="cover" data-t="back">К истории</button>
+  <form class="wrap" id="letter" novalidate>
+    <div class="undo" id="undo" role="status" hidden>
+      <p data-t="undoText">Это новый лист. Прежнее письмо ещё можно вернуть.</p>
+      <button class="lk" type="button" id="undoBtn" data-t="undo">Вернуть письмо</button>
+    </div>
+    <section class="sheet paper" id="sheet" data-paper="cream" data-ink="fir">
+      <img class="stamp" src="img/stamp.webp" alt="" data-stamp>
+      <h2 tabindex="-1" data-t="dear">Дорогой Дедушка Мороз!</h2>
+      <p class="why" data-t="why">Дед Мороз ответит, а потом поможет намекнуть на подарок близкому человеку.</p>
+
+      <div class="field">
+        <label for="name" data-t="name">Меня зовут</label>
+        <textarea class="line" id="name" name="name" rows="1" data-max="26" data-one autocomplete="off" spellcheck="false" enterkeyhint="next" required aria-required="true" aria-describedby="nameHelp nameErr"></textarea>
+        <p class="err" id="nameErr" hidden></p>
+        <div class="under"><span class="help" id="nameHelp" data-t="nameHelp">Имя или псевдоним</span><span class="count" data-for="name"></span></div>
+      </div>
+
+      <div class="field">
+        <label for="year" data-t="year">В этом году я…</label>
+        <textarea class="line" id="year" name="year" rows="1" data-max="58" data-one autocomplete="off" enterkeyhint="next" aria-describedby="yearHelp"></textarea>
+        <div class="under"><span class="help" id="yearHelp" data-t="yearHelp">Можно пропустить</span><span class="count" data-for="year"></span></div>
+        <button class="lk" type="button" id="joke" data-t="joke">Ещё вариант</button>
+      </div>
+
+      <div class="field">
+        <label for="wish" data-t="wish">Под Новый год мне хочется…</label>
+        <textarea class="line" id="wish" name="wish" rows="4" data-max="220" autocomplete="off" required aria-required="true" aria-describedby="wishErr"></textarea>
+        <p class="err" id="wishErr" hidden></p>
+        <div class="under"><span class="count" data-for="wish"></span></div>
+      </div>
+    </section>
+
+    <section class="panel paper">
+      <div class="edge"></div>
+      <fieldset>
+        <legend data-t="paper">Бумага</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="paper" value="cream" checked><i class="pap" style="background-image:url(img/paper-cream.jpg)"></i><span data-t="cream">Сливочная</span></label>
+          <label class="opt"><input type="radio" name="paper" value="snow"><i class="pap" style="background-image:url(img/paper-snow.jpg)"></i><span data-t="snow">Снежная</span></label>
+          <label class="opt"><input type="radio" name="paper" value="kraft"><i class="pap" style="background-image:url(img/paper-kraft.jpg)"></i><span data-t="kraft">Крафтовая</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-t="ink">Чернила</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="ink" value="fir" checked><i class="blot" style="--c:#17372A"><svg viewBox="0 0 66 54" fill="currentColor" aria-hidden="true"><path d="M55.1 23.8Q51.1 27.0 53.6 29.8Q56.1 32.6 52.0 33.7Q48.0 34.9 46.2 36.4Q44.5 37.9 42.6 39.4Q40.8 41.0 38.9 45.8Q37.1 50.6 33.6 46.9Q30.2 43.3 27.8 41.9Q25.5 40.5 23.0 39.7Q20.4 38.9 16.8 38.2Q13.2 37.5 14.6 34.3Q16.1 31.1 15.5 29.0Q15.0 27.0 14.1 24.6Q13.3 22.2 11.0 18.2Q8.8 14.2 14.3 14.4Q19.8 14.5 22.7 14.1Q25.5 13.6 28.0 12.8Q30.4 12.1 33.7 8.3Q36.9 4.5 39.2 8.2Q41.4 11.8 43.9 13.1Q46.4 14.3 47.1 16.8Q47.8 19.2 53.5 19.9Q59.2 20.7 55.1 23.8"/><circle cx="59" cy="13" r="2.6"/><circle cx="6" cy="36" r="2"/><circle cx="55" cy="46" r="1.7"/><circle cx="10" cy="11" r="1.5"/><path d="M23 21c2-4 6-6 10-6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/></svg></i><span data-t="fir">Хвойные</span></label>
+          <label class="opt"><input type="radio" name="ink" value="cherry"><i class="blot" style="--c:#7A1518"><svg viewBox="0 0 66 54" fill="currentColor" aria-hidden="true"><path d="M55.1 23.8Q51.1 27.0 53.6 29.8Q56.1 32.6 52.0 33.7Q48.0 34.9 46.2 36.4Q44.5 37.9 42.6 39.4Q40.8 41.0 38.9 45.8Q37.1 50.6 33.6 46.9Q30.2 43.3 27.8 41.9Q25.5 40.5 23.0 39.7Q20.4 38.9 16.8 38.2Q13.2 37.5 14.6 34.3Q16.1 31.1 15.5 29.0Q15.0 27.0 14.1 24.6Q13.3 22.2 11.0 18.2Q8.8 14.2 14.3 14.4Q19.8 14.5 22.7 14.1Q25.5 13.6 28.0 12.8Q30.4 12.1 33.7 8.3Q36.9 4.5 39.2 8.2Q41.4 11.8 43.9 13.1Q46.4 14.3 47.1 16.8Q47.8 19.2 53.5 19.9Q59.2 20.7 55.1 23.8"/><circle cx="59" cy="13" r="2.6"/><circle cx="6" cy="36" r="2"/><circle cx="55" cy="46" r="1.7"/><circle cx="10" cy="11" r="1.5"/><path d="M23 21c2-4 6-6 10-6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/></svg></i><span data-t="cherry">Вишнёвые</span></label>
+          <label class="opt"><input type="radio" name="ink" value="night"><i class="blot" style="--c:#1D3766"><svg viewBox="0 0 66 54" fill="currentColor" aria-hidden="true"><path d="M55.1 23.8Q51.1 27.0 53.6 29.8Q56.1 32.6 52.0 33.7Q48.0 34.9 46.2 36.4Q44.5 37.9 42.6 39.4Q40.8 41.0 38.9 45.8Q37.1 50.6 33.6 46.9Q30.2 43.3 27.8 41.9Q25.5 40.5 23.0 39.7Q20.4 38.9 16.8 38.2Q13.2 37.5 14.6 34.3Q16.1 31.1 15.5 29.0Q15.0 27.0 14.1 24.6Q13.3 22.2 11.0 18.2Q8.8 14.2 14.3 14.4Q19.8 14.5 22.7 14.1Q25.5 13.6 28.0 12.8Q30.4 12.1 33.7 8.3Q36.9 4.5 39.2 8.2Q41.4 11.8 43.9 13.1Q46.4 14.3 47.1 16.8Q47.8 19.2 53.5 19.9Q59.2 20.7 55.1 23.8"/><circle cx="59" cy="13" r="2.6"/><circle cx="6" cy="36" r="2"/><circle cx="55" cy="46" r="1.7"/><circle cx="10" cy="11" r="1.5"/><path d="M23 21c2-4 6-6 10-6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"/></svg></i><span data-t="night">Ночные</span></label>
+        </div>
+      </fieldset>
+      <div class="tk"><button class="btn" type="submit" id="sealBtn" data-t="seal">Запечатать письмо</button></div>
+      <p class="safe" data-t="safe">Это игра: ответ подберёт сам сайт. Письмо никуда не отправляется, текст остаётся на вашем устройстве.</p>
+    </section>
+  </form>
+</main>
+
+<!-- ОТВЕТ -->
+<main class="screen answer" data-screen="reply" hidden>
+  <div class="study" aria-hidden="true"></div>
+  <div class="wrap">
+    <section class="card paper">
+      <div class="edge"></div>
+      <img class="wax2" src="img/seal.webp" alt="">
+      <div class="say">
+        <h2 class="kick" tabindex="-1" data-t="kick">Вам ответ</h2>
+        <blockquote id="answer"></blockquote>
+        <p class="sign" data-t="sign">Твой Дед Мороз</p>
+        <div class="tk"><button class="btn" type="button" id="toHint" data-t="toHint">Намекнуть на подарок</button></div>
+      </div>
+      <div class="mine">
+        <button class="thumb" type="button" id="thumb" aria-label="Посмотреть своё письмо" data-t-aria-label="thumb"><img id="thumbImg" alt=""></button>
+        <div class="tk"><button class="btn green" type="button" id="saveLetter" data-t="saveLetter">Скачать своё письмо</button></div>
+        <div class="two">
+          <button class="lk" type="button" id="editLetter" data-t="edit">Изменить</button>
+          <button class="lk" type="button" id="newLetter" data-t="fresh">Новое письмо</button>
+        </div>
+        <p class="msg" id="letterMsg" role="status"></p>
+      </div>
+    </section>
+    <p class="made" data-t="made">Сайт сделала Саша</p>
+  </div>
+</main>
+
+<!-- НАМЁК -->
+<main class="screen hint" data-screen="hint" hidden>
+  <div class="table" aria-hidden="true"></div>
+  <button class="back" type="button" data-go="reply" data-t="backReply">К ответу</button>
+  <div class="wrap">
+    <section class="card paper">
+      <div class="edge"></div>
+      <form id="hintForm" novalidate>
+        <h2 class="lock" tabindex="-1"><b data-t="hint1">Намекнуть</b> <span data-t="hint2">на подарок</span></h2>
+        <p class="safe" data-t="hintSafe">Получится открытка с поручением от Деда Мороза. На неё попадут только эти три строки, само письмо останется при вас.</p>
+        <div class="field">
+          <label for="to" data-t="to">Кому?</label>
+          <textarea class="line" id="to" rows="1" data-max="30" data-one autocomplete="off" spellcheck="false" enterkeyhint="next" required aria-required="true" aria-describedby="toHelp toErr"></textarea>
+          <p class="err" id="toErr" hidden></p>
+          <div class="under"><span class="help" id="toHelp" data-t="toHelp">Например, Максиму</span><span class="count" data-for="to"></span></div>
+        </div>
+        <div class="field">
+          <label for="gift" data-t="gift">Что подарить?</label>
+          <textarea class="line" id="gift" rows="1" data-max="100" data-one autocomplete="off" enterkeyhint="next" required aria-required="true" aria-describedby="giftErr"></textarea>
+          <p class="err" id="giftErr" hidden></p>
+          <div class="under"><span class="count" data-for="gift"></span></div>
+        </div>
+        <div class="field">
+          <label for="from" data-t="from">Автор желания</label>
+          <textarea class="line" id="from" rows="1" data-max="26" data-one autocomplete="off" spellcheck="false" enterkeyhint="done" required aria-required="true" aria-describedby="fromErr"></textarea>
+          <p class="err" id="fromErr" hidden></p>
+          <div class="under"><span class="count" data-for="from"></span></div>
+        </div>
+        <div class="tk"><button class="btn" type="submit" id="makeCard" data-t="make">Собрать открытку</button></div>
+        <p class="msg" id="hintMsg" role="status"></p>
+      </form>
+      <div class="done">
+        <h2 class="lock" tabindex="-1"><b data-t="done1">Открытка</b> <span data-t="done2">готова</span></h2>
+        <p class="safe" id="doneText"></p>
+        <div class="acts">
+          <div class="tk" id="shareWrap"><button class="btn" type="button" id="share" data-t="share">Поделиться</button></div>
+          <div class="tk"><button class="btn green" type="button" id="saveCard" data-t="saveCard">Скачать открытку</button></div>
+        </div>
+        <p class="msg" id="cardMsg" role="status"></p>
+        <div class="two">
+          <button class="lk" type="button" id="editCard" data-t="editCard">Изменить открытку</button>
+        </div>
+      </div>
+    </section>
+    <div class="shot"><canvas id="cardView" width="1080" height="1920" role="img" aria-label="Предпросмотр открытки" data-t-aria-label="preview"></canvas><button type="button" id="cardBig" aria-label="Увеличить открытку" data-t-aria-label="bigger" hidden><img id="cardImg" alt=""></button></div>
+  </div>
+</main>
+</div>
+
+<p class="sr" id="live" role="status"></p>
+
+<!-- ЗАПЕЧАТЫВАНИЕ -->
+<div id="seal" role="dialog" aria-modal="true" aria-label="Письмо запечатывается" data-t-aria-label="sealing" hidden>
+  <div class="icebox" id="ice" aria-hidden="true"><div class="cold"></div><div class="puff"></div><div class="mini to"><img src="img/seal.webp" alt=""></div><div class="mini ans"><b></b><u data-t="forYou">Вам</u></div><div class="door"><i></i><i></i></div></div>
+  <p class="night-line" id="nightLine" aria-hidden="true" data-t="nightLine">Утром письма на месте не было</p>
+  <div class="stage" aria-hidden="true">
+    <div class="mail" id="mailBack"><div class="inside"></div></div>
+    <div class="mail" id="mailLid"><div class="lid"><i></i><i></i></div></div>
+    <div class="fold" id="fold"><div class="strip t"><u></u><u></u></div><div class="strip m"><u></u></div><div class="strip b"><u></u><u></u></div></div>
+    <div class="mail" id="mailFront"><div class="pocket"><i></i><i></i><i></i><b></b></div><img class="wax" src="img/seal.webp" alt=""></div>
+  </div>
+  <button class="lk skip" type="button" id="skip" data-t="skip">Пропустить</button>
+</div>
+
+<!-- ПИСЬМО В PNG -->
+<dialog id="letterBox" aria-labelledby="letterTitle">
+  <h2 id="letterTitle" tabindex="-1" data-t="boxTitle">Ваше письмо</h2>
+  <img class="pic" id="letterImg" alt="">
+  <div class="tk"><button class="btn green" type="button" id="saveAgain" data-t="png">Скачать PNG</button></div>
+  <div class="tk" id="shareLetterWrap"><button class="btn" type="button" id="shareLetter" data-t="share">Поделиться</button></div>
+  <p class="msg" id="boxMsg" role="status"></p>
+  <button class="lk" type="button" id="closeBox" data-t="close">Закрыть</button>
+</dialog>
+
+<!-- ПИСЬМО-ПРИМЕР ИЗ ОКНА -->
+<dialog id="postbox" aria-labelledby="pbWho">
+  <div class="pane"><i id="pbRoom"></i></div>
+  <p class="tag" data-t="sample">пример</p>
+  <p class="hi" data-t="dear">Дорогой Дедушка Мороз!</p>
+  <p class="body" id="pbText"></p>
+  <h2 id="pbWho" tabindex="-1"></h2>
+  <div class="tk"><button class="btn green" type="button" id="pbNext" data-t="next">Следующее окно</button></div>
+  <div class="two"><button class="lk" type="button" id="pbWrite" data-t="mineToo">Написать своё</button><button class="lk" type="button" id="pbClose" data-t="close">Закрыть</button></div>
+</dialog>
+
+<!-- ОТКРЫТКА КРУПНО -->
+<dialog id="zoom" aria-label="Открытка крупно" data-t-aria-label="big"><button type="button" id="zoomOut" aria-label="Закрыть" data-t-aria-label="shut"><img id="zoomImg" alt=""></button></dialog>
+
+<script src="js/texts.js"></script>
+<script src="js/texts-en.js"></script>
+<script src="js/reply-en.js"></script>
+<script src="js/reply.js"></script>
+<script src="js/paper.js"></script>
+<script src="js/app.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>
