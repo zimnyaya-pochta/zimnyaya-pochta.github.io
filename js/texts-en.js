@@ -26,6 +26,34 @@ window.TEXTS.en = {
     { room: 5, who: "No name", text: "May I keep my wish to myself? Just let it work out." },
     { room: 1, who: "George, 29", text: "I put the tree up on November 23 and regret nothing. I want snow. Knee-deep, and right outside, so I don't have to go anywhere." }
   ],
+  // Replies to specific words: word beginnings ("=" means the whole word), then the reply.
+  details: {
+      dog: ["dog=|dogs=|doggy|puppy|puppies|corgi|labrador|husky|dachshund", "I read the part about the dog twice. In my experience, first a person chooses a dog, and a week later the dog chooses which half of the sofa the person gets. Hang the leash by the door in advance."],
+      cat: ["cat=|cats=|kitten|kitty", "I consulted my own cat about this. He looked at your letter, then sat on it, which around here counts as a yes. Don't throw away the gift boxes this year."],
+      snow: ["snow=|snowy|snowfall|skiing=|ski=|snowboard|skating|skates=", "snow happens to be my department. I've sent your request upstairs and they promised to check the stock. Keep a shovel handy: everyone asks me for snow, and nobody ever asks to clear it."],
+      sea: ["sea=|seaside|ocean|beach", "I understand about the sea. It's blue outside my window too, only solid. The reindeer are trying on sun hats and asking about parking, so keep your suitcase close."],
+      hills: ["mountain|hiking|hike=|hikes=|camping|tent=", "mountains get my full approval: it's quiet and nobody calls. Do break in your boots first. I once crossed half the world in new ones and still remember it. Bring the bigger flask."],
+      home: ["apartment|flat=|mortgage|housewarming|own\\s+place", "I read about your own place with a tape measure in my hand. The house elf wants to know where the slippers go, and I told him keys come first. A wide windowsill is noted separately."],
+      fix: ["renovat|refurb|kitchen", "renovation is the only wish that takes years to come true. One skirting board in my workshop has been loose since last century, and it's holding. May yours end before your patience does."],
+      sleep: ["sleep|nap=|naps=", "I asked the bears about sleep, since they're the professors here. They say it isn't about the alarm clock, it's about a good den and being left alone. Consider your blanket tucked in."],
+      quiet: ["silence|quiet", "quiet is hard to wrap, the paper keeps rustling. After the first snow we have a whole forest of it, free of charge. Start with ten minutes without your phone and I'll top it up."],
+      book: ["book=|books=|reading=|novel", "I understand about books: the pile by my bed is taller than the tree. Mrs. Claus says that buying books and reading them are two separate hobbies. I wish you time for both."],
+      phone: ["phone|iphone|smartphone", "I wrote down the phone together with the model, so the elves won't carve a wooden one. They're old school. Drop a hint to someone close as well, a gift like this is easier to pull together."],
+      music: ["guitar|piano|music|sing=|singing|violin|drums=", "music has my vote with both mittens. Neighbours get used to it first and then hum along, I've tested this with sleigh bells. Start with one song, but make it yours."],
+      coffee: ["coffee|tea=|cocoa", "an excellent choice of drink. I don't harness the sleigh before a large mug either. May you have a morning when nothing gets cold because of someone else's urgent question."],
+      boss: ["boss|promotion|colleague|coworker|career", "I studied the work question with my glasses on. The reindeer would like to add that a good boss sometimes pulls the sleigh too. May your work be noticed well before December."],
+      chat: ["meeting|deadline|email|inbox|notification|zoom=|slack=", "I read about the meetings with sympathy. My schedule is better: one night a year and nobody asks if I can see their screen. I hereby declare muted notifications a valid excuse."],
+      sport: ["gym=|fitness|running=|marathon|yoga|lose\\s+weight|exercise", "let's be honest about sport: I carry a sack all year and still need this size of coat. Start small, even a walk to the tree and back counts. Clementines don't."],
+      kids: ["kids=|children|son=|daughter|grandkid|grandchild|toddler", "I smiled at the part about the little ones, we've been pen pals for years. They write briefly and to the point. Your own wish gets a place under the tree right next to theirs."],
+      family: ["family|mom=|mum=|dad=|parents|grandma|grandpa|sister|brother", "the way you write about your people made me take my mittens off and read it again. A bigger table and spare chairs are the best holiday equipment. Call them before midnight does."],
+      friends: ["friend", "friends are the kind of gift that turns up by itself and eats all the pie. I support this. Write to the group chat today: everyone is waiting for somebody else to do it."],
+      car: ["car=|cars=|driving=|driver", "noted, a car. I have eight reindeer and still nowhere to park, so you have my sympathy in advance. May it start on the first try all winter."],
+      study: ["study|studying|learn=|learning|exam=|exams=|degree|college|university|language", "I respect studying: I'm still learning postcodes myself. The secret is a little every day and not the whole night before. Lessons learned with a clementine stick better."],
+      food: ["cake|chocolate|cookie|pie=|dessert|candy|dinner=", "I studied the menu and got hungry. Mrs. Claus moved your letter to a higher shelf because I went looking for a spoon. Eat the first plate in peace, before anyone asks you to pass the bread."],
+      start: ["courage|brave|confidence|start\\s+over|fresh\\s+start|new\\s+life", "this wish needs less magic than a first step, and first steps are usually small and a bit awkward. On my first night I mixed up three chimneys. We sorted it out, and so will you."],
+      time: ["more\\s+time|free\\s+time|time\\s+for|time\\s+to", "people ask for time more often than for gifts, and I scratch my beard every year. An extra hour doesn't fit in any box. But cross out one needless errand and the hour turns up by itself."]
+  },
+
 
   replies: {
     travel: [
@@ -94,6 +122,10 @@ window.TEXTS.en = {
     count: "{n} of {max}",
     letterAlt: "Letter: {wish}",
     cardAlt: "An errand from Santa Claus. To: {to}. Wished by: {from}. Gift: {gift}.",
+    safeAi: "An AI writes the reply. It gets your wish and the “This year I” line, without your name. The site doesn't keep them. Please leave out surnames, addresses and phone numbers.",
+    privacyAi: "This site doesn't keep letters",
+    g6Ai: "In a couple of seconds and to the point: an AI writes the reply. It never gets your name, and we don't keep letters.",
+    writing: "Santa is finishing the reply",
     noName: "Write a name or a nickname so Santa knows who to answer.",
     noWish: "Write at least one wish. Spaces are not enough.",
     noTo: "Write who the errand is for.",
@@ -122,7 +154,7 @@ window.TEXTS.en = {
     ink: "Ink", fir: "Pine", cherry: "Cherry", night: "Midnight",
     seal: "Seal the letter", safe: "It's a game: the site picks the reply itself. Your letter isn't sent anywhere, the text stays on your device.",
     kick: "You've got a reply", sign: "Yours, Santa Claus", toHint: "Drop a gift hint",
-    thumb: "View my letter", saveLetter: "Download my letter", edit: "Edit", fresh: "New letter", made: "Site by Sasha",
+    thumb: "View my letter", saveLetter: "Download my letter", edit: "Edit", fresh: "New letter", made: "Site by Sasha", tg: "Message on Telegram", waiting: "Lighting the windows", music: "Music", sound: "Music and sounds",
     backReply: "To the reply", hint1: "Drop a hint", hint2: "about a gift",
     hintSafe: "You'll get a card with an errand from Santa. Only these three lines go on it, the letter itself stays with you.",
     to: "Who should get the hint?", toHelp: "For example, Max", gift: "What's the gift?", from: "Whose wish is it?",

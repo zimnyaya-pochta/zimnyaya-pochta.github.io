@@ -20,12 +20,20 @@
 <link rel="preload" as="image" href="img/moroz.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/house.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="img/house-l.webp" media="(min-aspect-ratio: 1/1)">
+<style>html.wait, html.wait body { background: #0C1A2C; overflow: hidden; }</style>
+<script>document.documentElement.classList.add("wait"); setTimeout(function () { document.documentElement.classList.remove("wait"); }, 9000);</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/story.css">
 </head>
 <body>
 <noscript><p style="padding:20px;background:#F6EAD0;font-size:18px">Чтобы написать письмо, включите в браузере JavaScript.</p></noscript>
+<!-- ЭКРАН ЗАГРУЗКИ: окна загораются по мере готовности картинок (js/load.js) -->
+<div id="dusk" role="status">
+  <div class="wall12" aria-hidden="true"><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw kid12"><b></b></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i><i class="pw"></i></div>
+  <p data-t="waiting">Зажигаем окна</p>
+</div>
+
 <div id="app">
 
 <!-- ОБЛОЖКА -->
@@ -198,7 +206,7 @@
         <div class="tk go"><button class="btn" type="submit" data-t="cta3">Продолжить письмо</button></div>
       </form>
     </div>
-    <footer><p data-t="made">Сайт сделала Саша</p><p data-t="privacy">Письмо остаётся на вашем устройстве</p><button class="lk" type="button" data-lang lang="en">English</button></footer>
+    <footer><p class="by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p><p data-t="privacy">Письмо остаётся на вашем устройстве</p><button class="lk" type="button" data-lang lang="en">English</button></footer>
   </section>
 </div>
 <button class="quick" type="button" id="quick" data-write data-t="start" hidden>Написать письмо</button>
@@ -288,7 +296,7 @@
         <p class="msg" id="letterMsg" role="status"></p>
       </div>
     </section>
-    <p class="made" data-t="made">Сайт сделала Саша</p>
+    <p class="made by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p>
   </div>
 </main>
 
@@ -341,6 +349,9 @@
 </main>
 </div>
 
+<!-- МУЗЫКА И ЗВУКИ -->
+<button class="snd" type="button" id="snd" aria-pressed="false" aria-label="Музыка и звуки" data-t-aria-label="sound" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8l-4.4-3.9H4z"/><g class="wv"><path d="M15 9.2a4 4 0 0 1 0 5.6"/><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/></g><path class="no" d="M15.4 9.6l4.8 4.8m0-4.8l-4.8 4.8"/></svg><span data-t="music">Музыка</span></button>
+
 <p class="sr" id="live" role="status"></p>
 
 <!-- ЗАПЕЧАТЫВАНИЕ -->
@@ -385,7 +396,10 @@
 <script src="js/reply-en.js"></script>
 <script src="js/reply.js"></script>
 <script src="js/paper.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/sound.js"></script>
 <script src="js/app.js"></script>
 <script src="js/story.js"></script>
+<script src="js/load.js"></script>
 </body>
 </html>

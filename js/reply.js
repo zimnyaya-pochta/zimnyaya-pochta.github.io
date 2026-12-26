@@ -41,7 +41,18 @@
   // Темы, которые часто стоят рядом и по смыслу не спорят. Остальные «ничьи» получают нейтральный ответ.
   const TOGETHER = [["rest", "travel", "travel"], ["money", "work", "money"], ["love", "travel", "travel"]];
 
+  // Конкретные слова письма: собака, море, созвоны. Ответы на них лежат в texts.js, раздел details.
+  const details = {}, found = [];
+  function look(lang, w, phrase) {
+    const D = window.TEXTS[lang].details, list = details[lang] || (details[lang] = Object.keys(D).map(k => {
+      const [one, two] = [false, true].map(f => D[k][0].split("|").filter(x => x.includes("\\s") === f).join("|"));
+      return [k, new RegExp("^(?:" + (one || "=").replace(/=/g, "$") + ")"), two && new RegExp("(?:^|\\s)(?:" + two.replace(/=/g, "$") + ")")];
+    }));
+    for (const [k, re, many] of list) if ((phrase ? many && many.test(w) : re.test(w)) && !found.includes(k)) found.push(k);
+  }
+
   function theme(text) {
+    found.length = 0;
     let t = text.toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
     if (URGENT.some(re => re.test(t))) return "urgent";
     t = t.replace(/звездн\S*\s+войн\S*/g, " ").replace(/смертельно/g, " ");
@@ -58,9 +69,11 @@
         if (not <= 0) for (const [k, re] of themes) {
           if (re.test(w)) score[k] = (score[k] || 0) + (/^подар/.test(w) ? 0.5 : 1);
         }
+        if (not <= 0) look("ru", w);
         not--;
       }
     }
+    if (!/(^|\s)(не|без|нет)\s/.test(t)) look("ru", t, true);
     return best(score, TOGETHER);
   }
   function best(score, together) {
@@ -76,6 +89,7 @@
   const E = window.REPLY_EN;
   const enThemes = E ? Object.keys(E.themes).map(k => [k, compile(E.themes[k])]) : [], enGentle = E && compile(E.gentle);
   function themeEn(text) {
+    found.length = 0;
     let t = text.toLowerCase().replace(/[’‘`]/g, "'").replace(/\bcan't\b|\bcan not\b/g, "cannot").replace(/\bwon't\b/g, "will not").replace(/n't\b/g, " not")
       .replace(/\bi'm\b/g, "i am").replace(/\bit's\b/g, "it is").replace(/\bi'd\b/g, "i would").replace(/\bdo not\b/g, "not").replace(/\b(wanna)\b/g, "want to").replace(/\s+/g, " ").trim();
     if (E.urgent.some(re => re.test(t))) return "urgent";
@@ -89,19 +103,21 @@
         if (E.no4.test(w)) { not = 4; continue; }
         if (E.no2.test(w)) { not = 2; continue; }
         if (not <= 0) for (const [k, re] of enThemes) if (re.test(w)) score[k] = (score[k] || 0) + (/^(gift|present)/.test(w) ? .5 : 1);
+        if (not <= 0) look("en", w);
         not--;
       }
     }
+    if (!/\b(not|no|without|never)\b/.test(t)) look("en", text.toLowerCase(), true);
     return best(score, E.together);
   }
 
   // Один и тот же текст всегда получает один и тот же ответ.
   const detect = wish => E && !/[а-яё]/i.test(wish) ? themeEn(wish) : theme(wish);
-  function reply(name, wish, replies) {
-    const key = detect(wish), list = replies[key];
+  function reply(name, wish, texts) {
+    const key = detect(wish), d = key !== "urgent" && key !== "gentle" && found.map(k => texts.details[k]).filter(Boolean)[0], list = d ? [d[1]] : texts.replies[key];
     let h = 7;
     for (const c of wish.trim()) h = (h * 31 + c.codePointAt(0)) >>> 0;
-    return { theme: key, text: name + ", " + list[h % list.length] };
+    return { theme: key, detail: d ? found[0] : "", text: name + ", " + list[h % list.length] };
   }
   window.Reply = { theme: detect, reply };
 })();

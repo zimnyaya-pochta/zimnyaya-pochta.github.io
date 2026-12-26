@@ -24,6 +24,9 @@
     });
   }
 
+  // звуки молчат, пока их не включили кнопкой (js/sound.js)
+  const noise = (name, o) => { if (window.Sound) Sound.play(name, o); };
+
   // ---------- дом: окна вырезаны из второй картинки, где везде горит свет ----------
   const HOUSE = {
     tall: { W: 1024, H: 1536, x: [80, 322, 565, 808], y: [272, 490, 708, 922, 1142], w: 138, h: 122, m: 26, goal: 6, hole: [327.3, 495.8, 129.7, 116.8], rim: [292, 460, 198, 182], mine: 14, letters: [5, 13, 1, 9, 11, 8, 6, 3], first: [2, 4, 7, 9, 11, 12, 15] },
@@ -90,7 +93,7 @@
 
   // ---------- морозилка ----------
   const post = $("s-post"), door = post.querySelector(".door"), mini = post.querySelector(".mini");
-  let card = [0, 0];
+  let card = [0, 0], ajar = null;
   function fitFridge() {
     if (wide.matches) return ["--ice", "--ftop", "--card"].forEach(v => post.style.removeProperty(v));
     const cs = all(".cap", post), H = document.querySelector("#cover .scene").offsetHeight, pad = parseFloat(getComputedStyle(post).getPropertyValue("--pad")), rest = 22 + 8 + 2 * pad + 10; let ice = Math.min(innerWidth * .86, 460), tall = 0;
@@ -101,7 +104,8 @@
   function freezer(p) {
     post.style.setProperty("--card", mix(card[0], card[1], soft(seg(p, .56, .72))) + "px");
     const o = soft(seg(p, .08, .27)) - soft(seg(p, .5, .6)) + soft(seg(p, .7, .84)), i = soft(seg(p, .24, .42));
-    door.style.transform = `rotateY(${o * 112}deg)`;
+    door.style.transform = `rotateY(${o * 112}deg)`; const wideOpen = o > (ajar ? .1 : .16);
+    if (ajar !== null && wideOpen !== ajar) { noise(wideOpen ? "door" : "shut"); if (wideOpen) noise("puff", { wait: .15, vol: .7 }); } ajar = wideOpen;
     mini.style.visibility = p > .65 || i <= 0 ? "hidden" : "visible"; mini.style.opacity = Math.min(1, i * 2);
     mini.style.transform = `translate3d(${(1 - i) * -30}%,${(1 - i) * 90}%,0) scale(${1.5 - i * .5}) rotate(${(1 - i) * -12}deg)`;
   }
@@ -110,9 +114,10 @@
   const leaves = all("#cal .leaf"), N = leaves.length; leaves.forEach((l, i) => l.style.zIndex = N - i);
   // куда падают листки: сдвиг в долях свободного края, в долях высоты экрана, поворот
   const PILE = [[-.95, .05, -12], [.95, .04, 10], [-.55, -.03, 7], [.56, -.05, -8], [-.8, -.27, -6], [.78, -.29, 7]];
-  let day = 0;
+  let day = 0, torn = null;
   function calendar(p) {
     const q = p * (N - .35); day = clamp(Math.round(q + .1), 0, N - 1);
+    const gone = leaves.filter((l, i) => i < N - 1 && q > i + .55).length; if (torn !== null && gone > torn) noise("tear" + (gone % 3 + 1)); torn = gone;
     const W = innerWidth;
     leaves.forEach((l, i) => {
       const t = i === N - 1 ? 0 : seg(q, i + .45, i + 1), e = t * t, side = i % 2 ? 1 : -1;
@@ -136,8 +141,10 @@
 
   // ---------- лампа ----------
   const L = $("s-lamp"), dark = L.querySelector(".dark"), pool = L.querySelector(".pool"), blank = L.querySelector(".blank"), key = $("lampkey");
+  let lit = null;
   function lamp(p) {
     const on = seg(p, .34, .42), b = soft(seg(p, .4, .62));
+    if (lit !== null && on > .5 !== lit) noise("click"); lit = on > .5;
     L.style.setProperty("--on", on.toFixed(3)); dark.style.opacity = .88 - on * .82; pool.style.opacity = on; key.style.opacity = 1 - on; key.style.visibility = on > .5 ? "hidden" : "visible";
     blank.style.visibility = b ? "visible" : "hidden"; blank.style.opacity = Math.min(1, b * 3); blank.style.transform = calm.matches ? "" : `translate3d(0,${(1 - b) * 60}vh,0) rotate(${(1 - b) * 7}deg)`;
   }
@@ -145,7 +152,7 @@
 
   // ---------- общий ход ----------
   const RUN = { open, post: freezer, cal: calendar, room, lamp }, acts = all(".act").map(el => ({ el, name: el.dataset.act, cur: -1, goal: 0 }));
-  const kid = all(".kid > *"), quick = $("quick"), goes = all("#tale [data-write]"), heads = all("#s-lamp .lock > *, #s-house .txt > *, #s-how .lock span, #s-how .lock b, #s-how h3, #s-how p");
+  const kid = all(".kid > *"), quick = $("quick"), goes = all("#tale [data-write]"), snd = $("snd"), lines = all("#tale .lock > *, .cap p, .slate, .leaf b, #s-lamp .blank p, #s-house p, #s-how h3, #s-how p, #s-letter .squared p, #s-end p, #s-end label, #cap1 b, #cap1 span, #cap2 b, #cap2 span, #cap2 p"), heads = all("#s-lamp .lock > *, #s-house .txt > *, #s-how .lock span, #s-how .lock b, #s-how h3, #s-how p");
   let raf = 0, top0 = 0, size = "";
   function measure() {
     if (story.hidden) return;
@@ -167,12 +174,17 @@
       RUN[a.name](a.cur); (caps[a.name] || []).forEach(c => cap(c[0], a.cur, c[1], c[2], c[3]));
     }
     kid.forEach(k => { const b = k.getBoundingClientRect(); if (b.top < vh * 1.2 && b.bottom > -80) k.style.setProperty("--k", calm.matches ? 1 : seg(vh * .94 - b.top, 0, Math.min(vh * .34, 260)).toFixed(3)); });
+    // ветер слышен на улице и стихает, когда камера влетает в комнату
+    if (window.Sound && Sound.on) { const b = $("s-house").getBoundingClientRect(), f = acts[0]; Sound.wind(scrollY < f.top + f.len + vh * .5 ? 1 - seg(f.cur, .55, .8) : b.top < vh * .6 && b.bottom > vh * .4 ? .7 : 0); }
     const end = $("s-end").getBoundingClientRect().top, desk = $("s-letter").getBoundingClientRect(), busy = goes.some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && getComputedStyle(b).visibility === "visible"; }) || heads.some(b => { const r = b.getBoundingClientRect(); return r.bottom > 0 && r.top < 72 && r.right > innerWidth - 190; });
     quick.classList.toggle("off", busy || scrollY < vh * .7 || end < vh * .5 || desk.top < vh * .5 && desk.bottom > vh * .5);
+    // значок звука уступает место строчке, которая проезжает под ним
+    const nook = snd.offsetLeft + 56, foot = snd.offsetTop + 52;
+    snd.classList.toggle("off", scrollY > vh * .7 && lines.some(l => { const r = l.getBoundingClientRect(); if (r.bottom < 4 || r.top > foot || r.left > nook) return false; const c = getComputedStyle(l.closest(".cap") || l); if (c.visibility !== "visible" || +c.opacity < .1) return false; const g = document.createRange(); g.selectNodeContents(l); return [...g.getClientRects()].some(q => q.width > 2 && q.bottom > 4 && q.top < foot && q.left < nook); }));
     if (more) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  function reset() { measure(); acts.forEach(a => a.cur = -1); wake(); }
+  function reset() { measure(); acts.forEach(a => a.cur = -1); ajar = torn = lit = null; wake(); }
   addEventListener("scroll", wake, { passive: true }); addEventListener("resize", () => { measure(); acts.forEach(a => a.cur = -1); wake(); });
 
   // ---------- письма-примеры ----------
@@ -191,7 +203,7 @@
     if (mine) { const s = spot(h, h.mine), t = document.createElement("span"); t.className = "yours"; t.textContent = window.TEXTS[document.documentElement.lang].say.yourWindow; t.style.left = (s.x + h.w / 2) / h.W * 100 + "%"; t.style.top = (s.y + h.h + 14) / h.H * 100 + "%"; street.append(t); }
   }
   function openLetter(i) {
-    const l = letters()[i]; at = i; read.add(i);
+    const l = letters()[i]; at = i; read.add(i); noise("turn");
     $("pbRoom").style.backgroundPosition = `${l.room % 4 / 3 * 100}% ${[3, 50, 97][Math.floor(l.room / 4)]}%`;
     $("pbText").textContent = Paper.glue(l.text); $("pbWho").textContent = l.who;
     if (!box.open) box.showModal ? box.showModal() : box.setAttribute("open", ""); box.scrollTop = 0; $("pbWho").focus({ preventScroll: true });
@@ -292,12 +304,14 @@
   const watch = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle("idle", !x.isIntersecting)), { rootMargin: "200px 0px" });
   all("#tale > section").forEach(x => { x.classList.add("idle"); watch.observe(x); });
 
+  new IntersectionObserver((l, o) => { if (window.Sound && Sound.on && l.some(x => x.isIntersecting)) { o.disconnect(); noise("dog", { wait: .3 }); } }, { threshold: .5 }).observe($("roomB"));
+
   // Первый экран уже показан: остальные картинки догружаем заранее, чтобы при листании не было пустых мест.
-  addEventListener("load", () => setTimeout(() => {
+  addEventListener("opened", () => setTimeout(() => {
     all("#tale img[loading=lazy]").forEach(i => { i.loading = "eager"; });
     const s = wide.matches ? "-l" : ""; ["room" + s, "table" + s, "freezer", "door", "yard", "calendar"].forEach(n => { new Image().src = `img/${n}.webp`; });
     measure(); wake();
-  }, 500));
+  }, 100));
   quick.hidden = false; dress(); reset();
   if (document.fonts) document.fonts.ready.then(() => { measure(); acts.forEach(a => a.cur = -1); wake(); });
 })();

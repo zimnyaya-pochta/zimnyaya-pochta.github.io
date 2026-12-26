@@ -311,3 +311,38 @@ dialog .lk { display: flex; margin: 8px auto 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 /* телефон на боку: морозилка выше, строчка под ней */
 @media (max-height: 520px) { #ice { width: 44vh; } #ice, .stage { top: 36%; } .night-line { bottom: 56px; font-size: 22px; } }
+
+/* ================= экран загрузки: дом ночью, окна загораются по одному ================= */
+#dusk { position: fixed; inset: 0; z-index: 90; display: none; place-content: center; justify-items: center; gap: var(--obj); background: radial-gradient(90% 60% at 50% 42%, #1B3352, #0C1A2C 75%); color: #F6EAD0; }
+html.wait #dusk, #dusk.out { display: grid; }
+#dusk.out { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+#dusk .wall12 { display: grid; grid-template-columns: repeat(4, clamp(44px, 13vmin, 76px)); gap: clamp(14px, 4vmin, 24px); transition: scale .5s ease-in; }
+#dusk.out .wall12 { scale: 1.25; }
+#dusk .pw { position: relative; aspect-ratio: 1 / 1.12; border: 4px solid #6E7C8C; border-color: #7B8896 #66737F #56626E; background: linear-gradient(#15263B, #0F1D30); box-shadow: 0 3px 0 -1px #C9D3DC, 0 5px 0 -1px #E6ECF0; overflow: hidden; }
+#dusk .pw::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 80% at 50% 70%, #FFE6A6, #F3B04A 60%, #C9772A); opacity: 0; transition: opacity .28s ease-out; }
+#dusk .pw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#66737F, #66737F) 50% 0 / 3px 100% no-repeat, linear-gradient(#66737F, #66737F) 0 34% / 100% 3px no-repeat; }
+#dusk .pw.on::before { opacity: 1; }
+#dusk .pw.on { box-shadow: 0 3px 0 -1px #C9D3DC, 0 5px 0 -1px #E6ECF0, 0 0 22px rgb(255 190 90 / .38); }
+#dusk .kid12 b { position: absolute; left: 50%; bottom: -92%; width: 62%; aspect-ratio: 449 / 1382; translate: -50% 0; background: #3A1E10; -webkit-mask: url(../img/child.webp) 50% 0 / 100% no-repeat; mask: url(../img/child.webp) 50% 0 / 100% no-repeat; opacity: 0; transition: opacity .3s .1s; }
+#dusk .kid12.on b { opacity: .86; }
+#dusk p { font: 400 clamp(22px, 5.6vmin, 30px)/1.2 var(--head); opacity: 0; transition: opacity .3s; }
+#dusk.type p { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #dusk.out { transition-duration: .2s; } #dusk.out .wall12 { scale: 1; } }
+
+/* ================= музыка и звуки ================= */
+.snd { position: fixed; z-index: 13; left: 16px; top: max(16px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 8px; height: 44px; min-width: 44px; padding: 0 16px 0 10px; border: 0; color: var(--green); background: var(--cream); font: 600 17px/1 var(--text); rotate: -1.5deg; box-shadow: 0 2px 2px rgb(0 0 0 / .35), 0 6px 12px rgb(0 0 0 / .3); cursor: pointer; touch-action: manipulation; }
+.snd.small { padding: 0; justify-content: center; } .snd.small span { display: none; }
+.snd svg { fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .snd .wv { fill: none; display: none; } .snd .no { fill: none; }
+.snd.on .wv { display: block; } .snd.on .no { display: none; } .snd.on { color: #FFF3DA; background: var(--green); }
+.snd:focus-visible { outline: 3px solid #FFF3DA; outline-offset: 3px; }
+@media (hover: hover) { .snd:hover { background: #fff6e0; } .snd.on:hover { background: #21503C; } }
+@media (min-width: 900px) { .snd { left: 24px; top: 24px; } }
+.snd { transition: opacity .25s, translate .25s; } .snd.off { opacity: 0; translate: 0 -70px; visibility: hidden; }
+/* в письме и открытке слева кнопка «назад», поэтому значок справа и уезжает вместе со страницей */
+.snd.inner { position: absolute; left: auto; right: 16px; rotate: 1.5deg; } @media (min-width: 900px) { .snd.inner { right: 24px; } }
+
+/* подпись автора: Behance и Telegram */
+.by { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; } .by a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.by a:hover { text-decoration-thickness: 2px; } .by a:focus-visible { outline: 3px solid #FFF3DA; outline-offset: 2px; }
+/* нейросеть ещё пишет: строка дышит */
+.answer blockquote.writing { animation: breathe7 1.4s ease-in-out infinite alternate !important; } @keyframes breathe7 { from { opacity: .45; } to { opacity: 1; } }

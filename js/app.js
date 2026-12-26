@@ -35,8 +35,14 @@
     document.querySelectorAll("[data-card]").forEach(i => i.src = `img/card-${to}.webp`);
     const next = to === "ru" ? "en" : "ru";
     document.querySelectorAll("[data-lang]").forEach(b => { b.textContent = next === "en" ? "English" : "Русский"; b.lang = next; });
-    FIELDS.forEach(id => error(id, "")); fill(); if (window.Story) Story.speak();
+    FIELDS.forEach(id => error(id, "")); fill(); aiNote(); if (window.Story) Story.speak();
   }
+  // Если отвечает нейросеть, сайт честно говорит об этом.
+  function aiNote() {
+    if (!AI.url) return;
+    document.querySelector("[data-t=safe]").textContent = Paper.glue(say("safeAi")); document.querySelector("[data-t=privacy]").textContent = say("privacyAi"); document.querySelector("[data-t=g6]").textContent = Paper.glue(say("g6Ai"));
+  }
+  const noise = (name, o) => { if (window.Sound) Sound.play(name, o); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
     speak(lang === "ru" ? "en" : "ru");
     try { history.replaceState(history.state, "", lang === "en" ? "#en" : location.pathname + location.search); } catch (e) {}
@@ -225,9 +231,16 @@
   function prepareAnswer() {
     const d = letterData(), key = JSON.stringify(d);
     if (answer && answer.key === key) return;
-    answer = Object.assign({ key }, Reply.reply(d.name, d.wish, T().replies));
-    letterFile = null;
-    $("answer").textContent = Paper.glue(answer.text);
+    answer = Object.assign({ key }, Reply.reply(d.name, d.wish, T()));
+    letterFile = null; const mine = answer;
+    $("answer").textContent = Paper.glue(mine.text); $("answer").classList.remove("writing");
+    if (!AI.url) return;
+    // Встроенный ответ уже готов. Если нейросеть успеет, пока письмо запечатывают, покажем её ответ.
+    mine.wait = AI.ask(d, mine.theme).then(t => {
+      mine.wait = null; if (t) mine.text = d.name + ", " + t;
+      if (answer === mine) { $("answer").textContent = Paper.glue(mine.text); $("answer").classList.remove("writing"); }
+    });
+    if (mine.wait) { $("answer").textContent = say("writing"); $("answer").classList.add("writing"); }
     $("letterMsg").textContent = "";
   }
   function link(id, blob) { if (urls[id]) URL.revokeObjectURL(urls[id]); return urls[id] = URL.createObjectURL(blob); }
@@ -293,33 +306,40 @@
     mails.forEach(m => m.style.transform = below);
     move(box, [{ opacity: 0 }, { opacity: 1 }], 200);
     await move(fold, [{ transform: "translateY(12%) scale(1.12)" }, { transform: "none" }], 300); if (!still()) return;
+    noise("fold1"); noise("fold2", { wait: .3 });
     move(b, [{ transform: "rotateX(0)" }, { transform: "translateZ(1px) rotateX(180deg)" }], 420, { easing: "ease-in-out" });
     await move(t, [{ transform: "rotateX(0)" }, { transform: "translateZ(2px) rotateX(-180deg)" }], 420, { easing: "ease-in-out", delay: 240 }); if (!still()) return;
     const lift = `translateY(${-w * .34}px)`;
     move(fold, [{ transform: "none" }, { transform: lift + " scale(.94)" }], 380);
     await Promise.all(mails.map(m => move(m, [{ transform: below }, { transform: "none" }], 420, { easing: "cubic-bezier(.2,.9,.3,1)" }))); if (!still()) return;
+    noise("slide");
     await move(fold, [{ transform: lift + " scale(.94)" }, { transform: `translateY(${w * .11}px) scale(.94)` }], 340, { easing: "ease-in-out" }); if (!still()) return;
     setTimeout(() => { if (still()) $("mailLid").style.zIndex = 3; }, 190);
+    noise("turn", { vol: .7 });
     await move(lid, [{ transform: "rotateX(180deg)" }, { transform: "rotateX(0)" }], 380, { easing: "ease-in-out" }); if (!still()) return;
     $("mailLid").style.zIndex = 1; fold.style.visibility = "hidden";
     // клапан закрыт: печать ложится поверх него
     $("mailFront").after($("mailLid")); $("mailLid").style.zIndex = 3; $("mailLid").append(wax);
+    noise("stamp", { wait: .22 });
     move(wax, [{ transform: "scale(2.3) rotate(-22deg)", opacity: 0 }, { opacity: 1, offset: .45 }, { transform: "scale(1) rotate(6deg)", opacity: 1 }], 280, { easing: "cubic-bezier(.6,0,.9,.6)" });
     await Promise.all(mails.map(m => move(m, [{ transform: "none" }, { transform: "translateY(7px) scale(.985)" }, { transform: "none" }], 200, { delay: 250 }))); if (!still()) return;
     // морозилка: конверт встаёт на полку, дверца закрывается, утром на его месте ответ
     const ice = $("ice"), door = ice.querySelector(".door"), W = ice.offsetWidth, [mine, back] = ["to", "ans"].map(k => ice.querySelector(".mini." + k)), ease = { easing: "ease-in-out" };
     move(ice, [{ opacity: 0, transform: "translateY(14%) scale(1.06)" }, { opacity: 1, transform: "none" }], 420, { delay: 220 });
+    noise("door", { wait: .4 });
     move(door, [{ transform: "rotateY(0)" }, { transform: "rotateY(112deg)" }], 620, { delay: 420, ...ease });
     const shelf = `translate(${-W * .01}px,${W * .333}px) rotate(-4deg) scale(${W * .4 / w})`;
     await Promise.all(mails.map(m => move(m, [{ transform: "none" }, { transform: "translateY(-6%) scale(.96)", offset: .45 }, { transform: shelf }], 1250, { delay: 200, ...ease }))); if (!still()) return;
     move(mine, [{ opacity: 1 }, { opacity: 1 }], 10); mails.forEach(m => move(m, [{ transform: shelf, opacity: 0 }, { transform: shelf, opacity: 0 }], 10));
     await move(door, [{ transform: "rotateY(112deg)" }, { transform: "rotateY(0)" }], 460, { delay: 260, easing: "cubic-bezier(.5,0,.9,.6)" }); if (!still()) return;
+    noise("shut");
     move(ice, [{ transform: "none" }, { transform: "translateX(5px)" }, { transform: "translateX(-3px)" }, { transform: "none" }], 200);
     mine.style.visibility = "hidden";
     await move($("nightLine"), [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none", offset: .2 }, { opacity: 1, transform: "none" }], 1250, { delay: 100 }); if (!still()) return;
     move($("nightLine"), [{ opacity: 1 }, { opacity: 0 }], 400, { delay: 500 });
     move(back, [{ opacity: 1 }, { opacity: 1 }], 10);
     move(ice.querySelector(".puff"), [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, offset: .35 }, { opacity: 0, transform: "scale(1.5) translateY(-12%)" }], 1300, { delay: 140 });
+    noise("door"); noise("puff", { wait: .1 }); noise("bell", { wait: .75 });
     await move(door, [{ transform: "rotateY(0)" }, { transform: "rotateY(112deg)" }], 620, ease); if (!still()) return;
     await move(back, [{ transform: "none" }, { transform: "translateY(-30%) rotate(5deg) scale(1.35)" }], 620, { delay: 420, easing: "cubic-bezier(.3,1.4,.5,1)" });
     if (still()) await new Promise(ok => setTimeout(ok, 300));
@@ -445,7 +465,7 @@
   document.addEventListener("focusin", e => { const t = e.target.closest && e.target.closest(".tk"); if (t && e.target.matches(":focus-visible")) t.classList.add("focus"); });
   document.addEventListener("focusout", e => { const t = e.target.closest && e.target.closest(".tk"); if (t) t.classList.remove("focus"); });
 
-  fill();
+  fill(); aiNote();
   if (location.hash === "#en") speak("en"); // адрес с #en сразу открывает английскую версию
   // Графику для письма тихо подгружаем, когда обложка уже показана.
   addEventListener("load", () => setTimeout(() => Paper.load().catch(() => {}), 1500));
