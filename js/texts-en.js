@@ -123,7 +123,6 @@ window.TEXTS.en = {
     letterAlt: "Letter: {wish}",
     cardAlt: "An errand from Santa Claus. To: {to}. Wished by: {from}. Gift: {gift}.",
     safeAi: "An AI writes the reply. It gets your wish and the “This year I” line, without your name. The site doesn't keep them. Please leave out surnames, addresses and phone numbers.",
-    privacyAi: "This site doesn't keep letters",
     g6Ai: "In a couple of seconds and to the point: an AI writes the reply. It never gets your name, and we don't keep letters.",
     writing: "Santa is finishing the reply",
     noName: "Write a name or a nickname so Santa knows who to answer.",
@@ -202,7 +201,6 @@ window.TEXTS.en = {
     g9: "A blue mailbox covered in snow with a bullfinch on top", g10: "Santa's hand in a green mitten holds out a sealed envelope",
     g11: "A card with an errand from Santa: give someone two tickets to the seaside",
     h1: "And the dog", h2: "did turn up", h3: "That letter took twenty-seven years. Yours will be faster.", h4: "The same person, now grown up, stands at the window holding a dog with one black ear",
-    privacy: "Your letter stays on your device",
 
     preview: "Card preview", bigger: "Enlarge the card",
     sealing: "The letter is being sealed", skip: "Skip",

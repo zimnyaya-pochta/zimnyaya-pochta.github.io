@@ -299,6 +299,7 @@ footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-i
   /* окна дома зажигаются сразу: плавное появление заводило отдельный слой на каждое окно */
   #flight .win { transition: none; }
   .lock [data-t="o2"] { text-wrap: wrap; white-space: normal; }
+  html:lang(ru) .lock [data-t="w2"] { white-space: nowrap; }
   #s-end .fin { margin-top: calc(80 * var(--lvh)); }
   #s-post .icebox { top: calc(var(--ftop) + 11px); }
   /* ножки холодильника */

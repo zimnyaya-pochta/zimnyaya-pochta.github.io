@@ -13,6 +13,7 @@
 html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { min-height: 100%; background: #14291f url(../img/tartan.jpg) 50% 0 / 620px; font: 500 18px/1.35 var(--text); color: var(--green); overflow-x: hidden; }
 body { overflow-x: clip; }
+.zprobe { position: absolute; left: 0; top: 0; display: block; visibility: hidden; font-size: 100px; line-height: 1; }
 /* На Android короткое касание не выделяет слово и не открывает панель Google. Долгое нажатие выделяет текст как обычно (js/app.js). */
 html.tap:not(.hold) body { -webkit-user-select: none; user-select: none; }
 html.tap input, html.tap textarea { -webkit-user-select: text !important; user-select: text !important; }

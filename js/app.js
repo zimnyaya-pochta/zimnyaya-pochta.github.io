@@ -51,7 +51,7 @@
   // Если отвечает нейросеть, сайт честно говорит об этом.
   function aiNote() {
     if (!AI.url) return;
-    document.querySelector("[data-t=safe]").textContent = Paper.glue(say("safeAi")); document.querySelector("[data-t=privacy]").textContent = say("privacyAi"); document.querySelector("[data-t=g6]").textContent = Paper.glue(say("g6Ai"));
+    document.querySelector("[data-t=safe]").textContent = Paper.glue(say("safeAi")); document.querySelector("[data-t=g6]").textContent = Paper.glue(say("g6Ai"));
   }
   const noise = (name, o) => { if (window.Sound) Sound.play(name, o); };
   document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
