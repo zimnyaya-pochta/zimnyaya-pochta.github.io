@@ -100,6 +100,7 @@ window.TEXTS.en = {
     noGift: "Write what gift you would like.",
     noFrom: "Sign the card so it's clear whose wish this is.",
     restored: "Your previous letter is back.",
+    cardFrom: "Card made here: https://zimnyaya-pochta.github.io/#en", letterFrom: "Letter written here: https://zimnyaya-pochta.github.io/#en",
     shareFailed: "The share menu didn't open. Download the picture and send it yourself.",
     hold: "If the file didn't appear, press and hold the picture and choose “Save”.",
     retry: "The picture couldn't be made. Your text is safe, please try again.",

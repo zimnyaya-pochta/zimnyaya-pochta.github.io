@@ -372,8 +372,10 @@
     try { return !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { return false; }
   }
   // Возвращает текст для человека или пустую строку, если всё в порядке либо меню просто закрыли.
-  async function share(blob, name) {
-    try { await navigator.share({ files: [asFile(blob, name)] }); return ""; }
+  // Вместе с картинкой уходит строчка со ссылкой на сайт. Если телефон не умеет отправлять их вместе, уходит одна картинка.
+  async function share(blob, name, text) {
+    const only = { files: [asFile(blob, name)] }, full = { ...only, text };
+    try { await navigator.share(navigator.canShare(full) ? full : only); return ""; }
     catch (e) { return e && e.name === "AbortError" ? "" : say("shareFailed"); }
   }
 
@@ -395,7 +397,7 @@
   $("saveAgain").onclick = async () => {
     try { await save(letterFile.blob, LETTER); $("boxMsg").textContent = say("hold"); } catch (e) { $("boxMsg").textContent = e && e.human || say("retry"); }
   };
-  $("shareLetter").onclick = async () => { $("boxMsg").textContent = await share(letterFile.blob, LETTER); };
+  $("shareLetter").onclick = async () => { $("boxMsg").textContent = await share(letterFile.blob, LETTER, say("letterFrom")); };
   $("closeBox").onclick = () => { const b = $("letterBox"); b.close ? b.close() : b.removeAttribute("open"); };
   $("letterBox").addEventListener("click", e => { if (e.target === $("letterBox")) $("closeBox").click(); });
 
@@ -437,7 +439,7 @@
   $("saveCard").onclick = async () => {
     try { await save(cardFile, CARD); $("cardMsg").textContent = say("hold"); } catch (e) { $("cardMsg").textContent = e && e.human || say("retry"); }
   };
-  $("share").onclick = async () => { $("cardMsg").textContent = await share(cardFile, CARD); };
+  $("share").onclick = async () => { $("cardMsg").textContent = await share(cardFile, CARD, say("cardFrom")); };
 
   // ---------- видимый фокус у билетов ----------
   document.addEventListener("focusin", e => { const t = e.target.closest && e.target.closest(".tk"); if (t && e.target.matches(":focus-visible")) t.classList.add("focus"); });
