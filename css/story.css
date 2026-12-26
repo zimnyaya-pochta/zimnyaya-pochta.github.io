@@ -73,7 +73,7 @@
 .port.on, .rim.on { opacity: 1; visibility: visible; transition: opacity .5s; }
 /* издалека в окне видны тёплый свет и силуэт Мити */
 .warm { inset: 0; background: repeating-linear-gradient(90deg, transparent 0 1.6%, rgb(150 66 6 / .34) 2.6% 3.4%, transparent 4.6%), radial-gradient(34% 26% at 47.4% 46%, #FFDD62, #FBB53A 55%, #D9791F); }
-.room .sil { aspect-ratio: 449 / 1382; filter: none; background: #42200E; -webkit-mask: url(../img/child.webp) 0 0 / 100% 100%; mask: url(../img/child.webp) 0 0 / 100% 100%; }
+.room .sil { aspect-ratio: 447 / 1381; filter: none; background: #42200E; -webkit-mask: url(../img/child.webp) 0 0 / 100% 100%; mask: url(../img/child.webp) 0 0 / 100% 100%; }
 /* рама этого окна: наружная часть и створки, которые исчезают, когда подлетаем */
 .rim { position: absolute; left: 0; top: 0; z-index: 2; transform-origin: 0 0; opacity: 0; visibility: hidden; background: url(../img/rim.webp) 0 0 / 100% 100%; will-change: transform; }
 .rim i { position: absolute; inset: 0; background: url(../img/sash.webp) 0 0 / 100% 100%; }

@@ -328,7 +328,7 @@ html.wait #dusk, #dusk.out { display: grid; }
 #dusk .pw::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#66737F, #66737F) 50% 0 / 3px 100% no-repeat, linear-gradient(#66737F, #66737F) 0 34% / 100% 3px no-repeat; }
 #dusk .pw.on::before { opacity: 1; }
 #dusk .pw.on { box-shadow: 0 3px 0 -1px #C9D3DC, 0 5px 0 -1px #E6ECF0, 0 0 22px rgb(255 190 90 / .38); }
-#dusk .kid12 b { position: absolute; left: 50%; bottom: -92%; width: 62%; aspect-ratio: 449 / 1382; translate: -50% 0; background: #3A1E10; -webkit-mask: url(../img/child.webp) 50% 0 / 100% no-repeat; mask: url(../img/child.webp) 50% 0 / 100% no-repeat; opacity: 0; transition: opacity .3s .1s; }
+#dusk .kid12 b { position: absolute; left: 50%; bottom: -92%; width: 62%; aspect-ratio: 447 / 1381; translate: -50% 0; background: #3A1E10; -webkit-mask: url(../img/child.webp) 50% 0 / 100% no-repeat; mask: url(../img/child.webp) 50% 0 / 100% no-repeat; opacity: 0; transition: opacity .3s .1s; }
 #dusk .kid12.on b { opacity: .86; }
 #dusk p { font: 400 clamp(22px, 5.6vmin, 30px)/1.2 var(--head); opacity: 0; transition: opacity .3s; }
 #dusk.type p { opacity: 1; }
