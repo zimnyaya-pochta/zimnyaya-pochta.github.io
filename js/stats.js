@@ -2,7 +2,7 @@
    Счётчик загружается только после согласия, до него и после отказа с сайта ничего не уходит.
    Тексты писем, имена и подарки сюда не передаются: в целях только название кнопки. Запись визитов и карта кликов выключены. */
 (function () {
-  const ID = ""; // номер счётчика, например "12345678"
+  const ID = "115935227"; // номер счётчика, пустая строка выключает статистику
   const KEY = "stat", YEAR = 365 * 864e5;
   window.Stats = { goal() {} };
   if (!/^\d+$/.test(ID)) return;
@@ -12,7 +12,7 @@
   function start() {
     if (on) return; on = true;
     window.ym = window.ym || function () { (ym.a = ym.a || []).push(arguments); }; ym.l = Date.now();
-    const s = document.createElement("script"); s.async = true; s.src = "https://mc.yandex.ru/metrika/tag.js"; document.head.append(s);
+    const s = document.createElement("script"); s.async = true; s.src = "https://mc.yandex.ru/metrika/tag.js?id=" + ID; document.head.append(s);
     ym(+ID, "init", { webvisor: false, clickmap: false, trackLinks: true, accurateTrackBounce: true });
     early.forEach(x => goal(...x)); early = [];
   }
