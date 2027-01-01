@@ -212,7 +212,7 @@
         <div class="tk go"><button class="btn" type="submit" data-t="cta3">Продолжить письмо</button></div>
       </form>
     </div>
-    <footer><p class="by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p><button class="lk" type="button" data-lang lang="en">English</button><button class="lk" type="button" id="statAgain" data-t="st6" hidden>Настройки статистики</button></footer>
+    <footer><p class="by"><a href="https://www.behance.net/f586277e" target="_blank" rel="noopener" data-t="made">Сайт сделала Саша</a><a href="https://t.me/zirae_l" target="_blank" rel="noopener" data-t="tg">Написать в Telegram</a></p><button class="lk" type="button" data-lang lang="en">English</button><button class="lk" type="button" id="statAgain" data-t="st6" hidden>Куки и статистика</button></footer>
   </section>
 </div>
 <button class="quick" type="button" id="quick" data-write data-t="start" hidden>Написать письмо</button>
@@ -397,18 +397,17 @@
 <!-- ОТКРЫТКА КРУПНО -->
 <dialog id="zoom" aria-label="Открытка крупно" data-t-aria-label="big"><button type="button" id="zoomOut" aria-label="Закрыть" data-t-aria-label="shut"><img id="zoomImg" alt=""></button></dialog>
 
-<!-- СОГЛАСИЕ НА СТАТИСТИКУ (js/stats.js), видно, только когда вписан номер счётчика -->
-<div class="statbar" id="statbar" role="region" aria-label="Статистика" data-t-aria-label="st0" hidden>
-  <p data-t="st1">Посчитать ваш визит? Яндекс Метрика поставит куки, но письмо не увидит.</p>
-  <div><button type="button" id="statYes" data-t="st2">Можно</button><button type="button" id="statNo" data-t="st3">Не надо</button><button class="lk" type="button" id="statInfo" data-t="st4">Подробнее</button></div>
+<!-- УВЕДОМЛЕНИЕ О КУКИ (js/stats.js), видно, только когда вписан номер счётчика -->
+<div class="statbar" id="statbar" role="region" aria-label="Куки и статистика" data-t-aria-label="st0" hidden>
+  <button class="lk" type="button" id="statInfo" data-t="st1">Сайт использует куки</button><button type="button" id="statOk" data-t="st2">Хорошо</button>
 </div>
 <dialog id="statmore" aria-labelledby="statTitle">
-  <h2 id="statTitle" data-t="st0">Статистика</h2>
-  <p data-t="st7">Если вы согласились, сайт подключает Яндекс Метрику. Она ставит куки и получает адрес страницы, IP-адрес, данные о браузере и устройстве, время на сайте и нажатия на кнопки. Это нужно, чтобы понять, сколько людей пишут письма и где им неудобно.</p>
+  <h2 id="statTitle" data-t="st0">Куки и статистика</h2>
+  <p data-t="st7">Сайт считает визиты через Яндекс Метрику. Она ставит куки и получает адрес страницы, IP, данные о браузере и устройстве, время на сайте и нажатия на кнопки. Это нужно, чтобы понять, сколько людей пишут письма и где им неудобно.</p>
   <p data-t="st8">Имя, текст письма, ответ и подарок в Метрику не передаются. Запись экрана выключена.</p>
-  <p data-t="st9">Если вы отказались, счётчик не загружается. Передумать можно внизу страницы, кнопка «Настройки статистики».</p>
+  <p data-t="st9">Статистику можно отключить, сайт будет работать так же. Это окно открывается и внизу сайта, кнопкой «Куки и статистика».</p>
   <p><span data-t="st10">Вопросы автору сайта:</span> <a href="https://t.me/zirae_l" target="_blank" rel="noopener">Telegram</a></p>
-  <button class="lk" type="button" id="statClose" data-t="st11">Закрыть</button>
+  <div class="sw"><button type="button" id="statOff" data-t="st3">Отключить статистику</button><button type="button" id="statOn" data-t="st12" hidden>Включить статистику</button><button class="lk" type="button" id="statClose" data-t="st11">Закрыть</button></div>
 </dialog>
 <script src="js/texts.js"></script>
 <script src="js/texts-en.js"></script>

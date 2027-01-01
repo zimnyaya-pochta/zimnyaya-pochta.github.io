@@ -198,11 +198,14 @@
 .hello .line { font: 500 24px/38px var(--text); margin-top: 0; background: rgb(255 255 255 / .6); } .hello .btn { padding-inline: 16px; font-size: 21px; } .hello .go { margin-top: var(--t); }
 footer { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 24px; margin-top: auto; padding: 48px var(--side) 24px; color: #F6EAD0; --ring: #FFF3DA; font-size: 17px; } footer .lk { color: #F6EAD0; }
 
-/* согласие на статистику: бумажная полоска внизу истории */
-.statbar { position: fixed; z-index: 14; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); max-width: 460px; margin: 0 auto; padding: 16px; color: var(--green); background: #F6EAD0 url(../img/paper-cream.jpg) 50% / 460px; box-shadow: 0 2px 3px rgb(0 0 0 / .4), 0 14px 34px rgb(0 0 0 / .5); --ring: var(--green); }
-.statbar p { font-size: 17px; line-height: 1.3; } .statbar div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
-.statbar div button:not(.lk) { min-height: 44px; padding: 8px 16px; border: 2px solid var(--green); color: var(--green); background: none; font: 700 17px/1.2 var(--text); cursor: pointer; }
-.statbar .lk { margin-left: auto; min-height: 44px; font-size: 17px; }
+/* уведомление о куки: низкая полоска у нижнего края, под кнопкой обложки */
+.statbar { position: fixed; z-index: 14; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 0 16px; padding: 2px 16px; padding-bottom: max(2px, env(safe-area-inset-bottom)); color: var(--green); background: #F6EAD0; box-shadow: 0 -2px 8px rgb(0 0 0 / .35); --ring: var(--green); }
+.statbar[hidden] { display: none; } .statbar .lk, #statmore .sw .lk { margin: 0; min-height: 44px; font-size: 17px; white-space: nowrap; }
+.statbar button:not(.lk) { min-height: 44px; padding: 0 8px; border: 0; color: var(--red); background: none; font: 700 17px/1.2 var(--text); cursor: pointer; }
+#statmore .sw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 16px; }
+#statmore .sw button:not(.lk) { min-height: 44px; padding: 8px 16px; border: 2px solid var(--green); color: var(--green); background: none; font: 700 17px/1.2 var(--text); cursor: pointer; }
+/* низ страницы не прячется за полоской */
+body:has(.statbar:not([hidden])) { padding-bottom: 48px; }
 /* пока человек пишет, полоска не мешает */
 body:has([data-screen="edit"]:not([hidden])) .statbar, body:has([data-screen="hint"]:not([hidden])) .statbar { display: none; }
 #statmore h2 { font: 400 27px/1.12 var(--head); } #statmore p { margin-top: 16px; font-size: 17px; line-height: 1.4; } #statmore a { color: inherit; }
